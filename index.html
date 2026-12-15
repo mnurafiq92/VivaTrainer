@@ -22,8 +22,8 @@ textarea,input,select{width:100%;padding:10px 12px;border:1px solid var(--line);
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>header{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 1120px)/2));background:var(--drape2);color:#fff}
-header b{margin-right:auto}header button{background:none;border-color:transparent;color:#fff;padding-inline:10px}header button[aria-current=page]{border-color:#ffffff80}</style>
-<header><b>Operative viva trainer</b><button data-a="home" id="nhome">Stations</button><button data-a="progress" id="nprog">Progress</button></header>
+header{justify-content:flex-end}.grp h2{font-size:21px}.grp svg{transition:transform .15s;transform:rotate(90deg)}.grp[aria-expanded=true] svg{transform:rotate(-90deg)}.grp[aria-expanded=true] h2{color:var(--hot)}.grp.none{cursor:default;opacity:.7}.sub{padding-left:18px;border-left:4px solid var(--drape);margin:0 0 8px}.sub .op:last-child{border-bottom:0}.type{padding:26px 0!important}.pick.type h3{font-size:24px}.av{padding:12px 0;border-top:1px solid var(--line)}.drape button[aria-pressed=true][data-a=ptab]{background:var(--go);color:var(--ongo);border-color:var(--go)}header button{background:none;border-color:transparent;color:#fff;padding-inline:10px}header button[aria-current=page]{border-color:#ffffff80}</style>
+<header><button data-a="home" id="nhome">Stations</button><button data-a="progress" id="nprog">Progress</button></header>
 <style>
 .drape{background:var(--drape);color:var(--on)}.drape .soft{color:var(--onsoft)}.drape button:not(.go,.mic){background:transparent;color:inherit;border-color:currentColor}
 .stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -39,12 +39,12 @@ header b{margin-right:auto}header button{background:none;border-color:transparen
 .sel .pick h3{color:var(--hot)}
 .pt{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .pt button{min-height:44px;padding:4px 8px;align-self:start;font-size:15px;font-weight:700}.s2{color:var(--ok)}.s1{color:var(--mid)}.s0{color:var(--hot)}
-.halt button.go{background:#fff;border-color:#fff;color:#8a0a2c}.ev{color:var(--soft);font-size:15px}.crit{font-size:14px;font-weight:700;color:var(--hot)}
+.op{display:flex!important;align-items:center;gap:16px;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}.op .soft{display:block}.op svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--hot);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.full{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}.hi header{display:none}.wel{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 24px 24px}.wel>div{margin:auto;max-width:34ch;font-size:19px}.wel p{margin-top:18px}.drape button.start:not(.go){margin:34px auto 0;border:0;display:grid;justify-items:center;gap:10px;font-size:20px;font-weight:700;padding:8px 20px}.start svg{width:132px;height:136px;transition:transform .15s}.start:active svg{transform:scale(.94)}.halt button.go{background:#fff;border-color:#fff;color:#8a0a2c}.ev{color:var(--soft);font-size:15px}.crit{font-size:14px;font-weight:700;color:var(--hot)}
 .big{font-size:56px;line-height:1;font-weight:800}.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:light-dark(#5b35b5,#ffcc33)}
 .gap>*+*{margin-top:16px}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:28px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
 #tpl{min-height:420px;font:15px/1.5 ui-monospace,Menlo,monospace}#ans{min-height:150px;line-height:1.6}
-#note{position:fixed;inset:auto 16px 16px;margin:auto;max-width:520px;background:#1d1533;color:#fff;padding:12px 16px;border-radius:8px;border:1px solid #ffffff50}
+#note{position:fixed;inset:66px 16px auto;pointer-events:none;margin:auto;max-width:520px;background:#1d1533;color:#fff;padding:12px 16px;border-radius:8px;border:1px solid #ffffff50}
 @media(max-width:620px){.stage{grid-template-columns:minmax(0,1fr)}.mic{width:170px}.st{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="app"><section class="band drape"><h1>Laparoscopic cholecystectomy</h1><p class="soft">Loading stations</p></section></main>
@@ -424,6 +424,378 @@ COMP after: He is ready to go home without a spleen. What does he need? | 75
 - Discusses long-term prophylactic antibiotics {prophyla/penicillin/long term antibiotic/lifelong antibiotic} [F354]
 - Information card or bracelet, and travel and malaria advice {card/bracelet/alert/travel/malaria} [K320, F354]
 - Watches the platelet count because of thrombosis {platelet/thrombo/aspirin/clot} [K320, F354]
+`],
+["aaa","Open abdominal aortic aneurysm repair","A 72-year-old man has a 6.2 cm infrarenal abdominal aortic aneurysm found on ultrasound. He is fit, and the aneurysm is not suitable for endovascular repair.",`
+Q: How do you prepare him for surgery? | 75
+! Offers repair because the diameter is over 5.5 cm {5 5/five point five/threshold/risk of rupture/rupture risk} [K387, F113]
+- CT angiography for the neck, renal arteries and iliac arteries {ct/angiogra + neck/renal/iliac/anatomy} [F113, K388]
+! Assesses cardiac, respiratory and renal function {cardiac/echo/heart + respiratory/renal/lung/spirometry/kidney} [K388, F113]
+- Compares with endovascular repair, which has a lower early mortality {evar/endovascular + mortality/lower/risk/early/suitable} [F112, K387]
+- Cross-matched blood and cell salvage {cross match/blood/cell sav/cell salvage} [K388]
+- Antibiotics at induction to prevent graft infection {antibiotic} [K388]
+- Arterial line, central line, urinary catheter and warming {arterial line/central line/central venous + catheter/warm/monitor/line} [K388]
+OP: Take me through your open aneurysm repair, from incision to closure.
+- Prepares from nipples to mid-thigh, with access to both groins {nipple/thigh/groin/femoral} [K388, F113]
+- Long midline incision from xiphisternum to pubis {midline + xiph/pubis/long/laparotomy/incision} [K388]
+- Moves the transverse colon up and the small bowel to the right {small bowel/bowel + right/retract/pack/displac} [K388, F113]
+! Mobilises the duodenum off the aorta {duoden + mobil/reflect/off/displac/free/right} [K388, F113]
+! Identifies the neck and the left renal vein {neck + renal vein/renal/vein} [K389, F113]
+- Controls the iliac arteries, protecting the ureters {iliac + control/clamp/ureter} [K388, F114]
+! Gives intravenous heparin before clamping {heparin} [K389, F114]
+- Opens the sac and removes thrombus {thrombus/clot + sac/open/remov/evacuat/scoop} [K389, F114]
+- Oversews back-bleeding lumbar arteries from inside {lumbar/back bleed} [K389, F114]
+! Sutures the graft in by the inlay technique, using a straight graft where possible {graft/dacron + inlay/anastomos/sutur/tube/straight} [K387, K390]
+- Flushes the graft before completing the distal join {flush/back bleed/heparinis} [K390, F115]
+- Closes the sac and peritoneum over the graft {sac/periton + clos/cover/over} [K390, F115]
+STOP: clamp, neck of the, renal vein, proximal control > Stop there. You are about to clamp the neck. What can you damage, and how do you avoid it? | 75
+! Left renal vein crossing the neck {renal vein} [K389, K390]
+! Iliac or lumbar veins, so does not encircle the vessels {iliac vein/lumbar/encircl/sling/tape/behind/circumferential} [K389, F114]
+- Renal arteries, so keeps the clamp below them {renal arter/infrarenal/below the renal/accessory renal} [K388, F113]
+- Duodenum, which is mobilised first {duoden} [K388]
+- Clears each side down to the spine and clamps from the front {side/spine/vertebra/front/anterior} [F113, K389]
+- Uses only enough pressure to stop flow {pressure/gentle/calcif/occlude/soft} [K389]
+STOP: release, unclamp, declamp, de clamp, reperfus, take off the clamp, remove the clamp > Stop there. You are about to release the clamps. What do you do first, and what do you expect? | 75
+! Warns the anaesthetist a few minutes before {anaesth + warn/tell/inform/communicat/before/minutes/alert} [K390, F115]
+! Reperfuses one leg at a time {one leg/one limb/one side/each leg/slowly/gradual/at a time/sequential} [K390, F115]
+- Flushes the graft and checks back-bleeding {flush/back bleed} [K390, F115]
+- Expects a modest fall in blood pressure {blood pressure/hypotens/pressure + fall/drop/low/hypotens/reduc} [K390, F115]
+- Occludes the graft again if pressure collapses {reclamp/re clamp/occlud/clamp again/compress} [F115]
+- Has fluid and pressors ready {fluid/filled/pressor/vasopressor/inotrop/volume} [F115]
+- Checks femoral pulses and feet {pulse/feet/foot/distal perfus} [F115]
+COMP during: As you finish, the left colon looks dusky. What has happened, and what do you do? | 60
+! Colonic ischaemia from loss of the inferior mesenteric artery {inferior mesenteric/ima + ischaem/loss/supply/sacrific/ligat/blood} [F114, F115]
+! Re-implants the inferior mesenteric artery into the graft {reimplant/re implant/implant} [K390, F115]
+- Checks whether that artery back-bleeds {back bleed/patent} [F115]
+- Keeps flow in at least one internal iliac artery {internal iliac} [F114, K390]
+COMP during: Suppose instead he had come in with a rupture, and was shocked. What would you do differently? | 75
+! Goes to theatre without CT if unstable {theatre/operat/ot + immediate/straight/without ct/no ct/ct/unstable} [F116]
+! Keeps the pressure low until clamped, avoiding large fluid volumes {permissive/hypotens/pressure low/60/80/low pressure/avoid fluid/restrict} [K388]
+! Prepares and drapes before induction, as tamponade may be lost {prep/drape/before induction/induction + tamponade/induction/relax/awake/before} [K388, F116]
+! Controls the neck first, avoiding a blind crash clamp {neck/proximal control/proximal clamp + control/clamp/identif/blind/first} [K388, F116]
+- Supracoeliac clamp through the lesser omentum, or a balloon, if control fails {supracoeliac/supraceliac/lesser omentum/crus/diaphragm/balloon/hiatus} [K388, F116]
+COMP after: In recovery his right foot is cold and pulseless. What is your concern, and what do you do? | 60
+! Distal embolus, thrombosis or a graft fault {embol/thrombo/occlus/trash/technical} [K391]
+! Passes a Fogarty catheter from the groin {fogarty/embolectomy/thrombectomy} [K391]
+- Re-explores the graft if that fails {re explor/reexplor/explor/revis/back to theatre/return to theatre} [K391]
+- Explains that flushing before completion helps prevent this {flush} [K390, K391]
+COMP after: Two years later he has a gastrointestinal bleed. What must you think of? | 60
+! Aortoenteric fistula until proven otherwise {aortoenteric/aorto enteric/aortoduodenal/aorto duodenal/fistula} [K377]
+! Urgent surgical treatment {urgent/surg/operat/laparotomy/emergency} [K377]
+- No single test is reliable {no test/reliab/exclu/ct/endoscop} [K377]
+- Removes a grossly infected graft {remov/explant/excis + graft} [K377]
+- Endovascular stent as a temporary measure {endovascular/stent/evar} [K377]
+- Prevented by covering the graft fully with sac and peritoneum {cover/sac/oment/periton} [K390, F115]
+`],
+["embolectomy","Femoral embolectomy","A 70-year-old woman with atrial fibrillation has had a painful, cold right leg for four hours. There is no femoral pulse, sensation is reduced and movement is weak.",`
+Q: What is your assessment and preparation? | 75
+! Recognises an immediately threatened limb needing urgent exploration {threaten/urgent/emergency/immediate/limb saving} [K371, F125]
+! Starts therapeutic heparin {heparin/anticoag} [K371]
+- Separates embolus from thrombosis on diseased arteries {embol + thrombo/in situ/claudicat/acute on chronic} [K371, F125]
+- Treats heart failure or arrhythmia {heart failure/arrhythmia/rate control/fibrillation/ecg/cardiac} [K371]
+! Excludes a limb that is already dead, as revascularising it is dangerous {dead/irreversible/non viable/not viable/unsalvageable/fixed mottling/viab} [K371]
+- Imaging only if the limb is not immediately threatened {angiogra/ct/imaging/duplex} [K371, F125]
+- Consents for fasciotomy and possible bypass {consent + fasciotom/bypass/amputat} [F126]
+OP: Take me through your femoral embolectomy.
+- Prepares the whole leg with the foot visible {foot/ankle/whole leg/clear bag/both groin} [F126]
+- Vertical or oblique groin incision, tying lymphatics {groin/vertical/oblique/longitudinal incision + incision/lymph} [F126]
+! Slings the common, superficial and deep femoral arteries {sling/sloop/control/tape/loop + profunda/deep femoral/superficial femoral} [F126]
+- Arteriotomy placed over the common femoral bifurcation or profunda origin {arteriotomy/open the artery + common femoral/profunda/transverse/longitudinal/bifurcation} [F126, K371]
+! Clears the proximal side first with a size 4 or 5 Fogarty {proximal/iliac/inflow + fogarty/catheter/first/4/5/balloon} [F126]
+! Clears the superficial femoral and profunda arteries {distal/superficial femoral/profunda/sfa + fogarty/catheter/clear/pass/balloon} [F126, K372]
+- Repeats until no more clot and good back-bleeding {back bleed/no more clot/no further clot/repeat/until} [F126, K372]
+! Flushes with heparinised saline {flush/heparinis/saline} [F126, K372]
+- Closes the arteriotomy, with a patch if it would narrow {clos/sutur/prolene/patch} [F126, K372]
+- Completion angiogram, and checks the foot {angiogra/foot/pulse/reperfus/perfus} [F126]
+STOP: arteriotomy, open the artery, incise the artery, open the femoral > Stop there. The artery feels hard and calcified. What does that tell you, and how does it change your plan? | 75
+! Suggests thrombosis on existing atherosclerosis, not a simple embolus {atheroscler/atheroma/chronic/thrombosis/in situ/diseased/peripheral arterial} [F125, F126]
+- Checks the superficial femoral artery and profunda origin {profunda/superficial femoral/sfa} [F126]
+! Opens along the artery into the profunda and closes with a patch {patch/longitudinal/oblique/profundaplasty/endarterectomy} [F126]
+- Good profunda flow alone may save the limb {profunda/collateral + save/enough/sufficient/flow/limb} [K372, F126]
+! Is ready to perform a bypass {bypass} [F126, K372]
+- On-table angiogram {angiogra} [F126]
+STOP: fogarty, balloon, catheter, inflate > Stop there. How do you use that balloon safely, and what harm can it do? | 60
+! Passes it deflated beyond the clot, then inflates and withdraws slowly {deflat/uninflat/beyond/past + withdraw/pull/inflat/slow} [K371]
+! Adjusts the balloon as the vessel size changes {adjust/feel/resistance/calibre/size of the vessel/pressure} [K371, F125]
+! Over-inflation damages the intima {intima/rupture/perforat/dissect/damage/injur} [K371, F125]
+- Avoids unnecessary passes {unnecessary/repeated/few/minimum/too many} [K372]
+- May enter a false plane under the intima {subintimal/false/sub intimal/under the intima} [K372]
+- Assistant controls bleeding with the slings {sling/assistant/control bleed} [K372]
+COMP during: After several passes upwards there is still no forward flow. What now? | 60
+! Suspects iliac disease or a subintimal passage {iliac/subintimal/sub intimal/disease/dissect} [K372]
+! Femoro-femoral crossover or axillofemoral bypass {crossover/cross over/femorofemoral/fem fem/femoro femoral/axillofemoral/axillo/extra anatomic} [K372, F126]
+- Avoids direct aorto-iliac reconstruction if possible {aortoiliac/aorto iliac/aortic/aortofemoral} [K372]
+- Considers radiological treatment {radiolog/stent/angioplasty/endovascular} [F126]
+COMP during: The catheter stops at the knee and the foot is still white. What do you do? | 75
+! On-table angiogram {angiogra} [K372, F126]
+! Gives a thrombolytic directly into the artery {thrombolys/tpa/thrombolytic/alteplase/urokinase/streptokinase} [K372, F126]
+- Passes a small Fogarty again after that {again/repeat/small/second} [K372]
+- Explores the popliteal artery below the knee {popliteal} [K372]
+- Femoropopliteal bypass if perfusion stays poor {bypass} [K372]
+- Considers a thrombosed popliteal aneurysm {aneurysm} [F126]
+COMP after: Six hours later she has severe calf pain and the calf is tense. What is this, and what do you do? | 75
+! Compartment syndrome after reperfusion {compartment} [F46]
+- Pain out of proportion and worse on passive stretch {passive/stretch/out of proportion/disproportion} [F46]
+! Urgent fasciotomy {fasciotom} [F47, F126]
+! Decompresses all four compartments {four/4/all compartment} [F47]
+- Medial and lateral incisions {medial + lateral/two incision} [F47]
+- Protects the common peroneal nerve near the fibular neck {peroneal/fibular neck/neck of the fibula} [F47]
+COMP after: The leg recovers. What else does she need? | 60
+! Long-term anticoagulation {anticoag/warfarin/doac/apixaban/rivaroxaban/dabigatran} [K372]
+! Investigation and treatment of the cardiac source {cardiac/echo/heart/fibrillation/cardiolog} [K372]
+- Weighs bleeding risk if very elderly {bleed/elder/falls/risk} [K372]
+- Frequent checks for re-occlusion {check/monitor/observ/pulse/reocclu/re occlu} [K371]
+`],
+["varicose","Varicose vein surgery","A 45-year-old teacher has symptomatic varicose veins with early skin changes. Duplex shows saphenofemoral and long saphenous reflux, and she has chosen open surgery.",`
+Q: How do you assess and prepare her? | 75
+! Duplex confirms the reflux and that the deep veins are patent {duplex/ultrasound/doppler + deep/patent/reflux/incompeten} [K401, K402]
+! Does not operate if the long saphenous is a collateral for blocked deep veins {collateral/obstructed deep/deep vein thrombosis/dvt/deep vein obstruct/blocked deep} [K402]
+- Checks for arterial disease {arterial/pulse/abpi/abi/ankle brachial} [K402]
+- Discusses laser, radiofrequency and sclerotherapy {laser/radiofrequency/endovenous/sclerotherapy/foam} [K402]
+! Marks the veins with the patient standing {mark + stand/vein/preoperative} [K402]
+- Consents for recurrence, bleeding and infection {recur + bleed/infect/haematoma/scar} [K402]
+- Consents for numbness and deep vein thrombosis {numb/nerve/dvt/deep vein/thrombosis} [K402, F111]
+OP: Take me through saphenofemoral ligation, stripping and avulsions.
+- Supine, head down, legs abducted {supine/head down/trendelenburg/abduct} [K402]
+- Groin crease incision just medial to the femoral pulse, below and lateral to the pubic tubercle {groin/incision/crease + pulse/tubercle/medial/inguinal} [F108, F109]
+! Displays the femoral vein above and below the junction before dividing {femoral vein + display/identif/expos/above/below/confirm/see} [F109, K404]
+! Ligates and divides all the tributaries {tributar/branch + ligat/divid/tie} [K403, F109]
+! Ligates the long saphenous flush with the femoral vein {flush/transfix/close to the femoral/at the junction} [K404, F109]
+- Avoids narrowing the femoral vein {narrow/stenos/tent/stump} [F109]
+- Passes the stripper down to about the knee {strip + knee/thigh/below/down/pass} [K404, F109]
+- Feels the stripper to confirm it is superficial {palpa/feel/superficial} [F110]
+- Strips downwards, inverting the vein {invert/invagin/downward/groin to/strip down/pull} [K404, F110]
+- Avulses marked varicosities through tiny cuts {avuls/phlebectom/stab/hook} [F110]
+- Compression bandage {compress/bandage/stocking} [K404]
+STOP: saphenofemoral, junction, tributar, ligate the, divide the long > Stop there. How do you know that this vessel is the long saphenous vein, and not something else? | 75
+! Sees the femoral vein above and below, in a deeper plane {femoral vein/common femoral + above/below/deep/proximal/distal/both} [F109, K404]
+! Divides nothing large until all the anatomy is shown {~/until/before + divid/ligat/cut/anatomy} [K404, F109]
+! Knows that the femoral artery or vein can be mistaken for it {mistak/confus/femoral artery/artery/wrong} [K404]
+- Names tributaries, such as superficial epigastric, circumflex iliac and external pudendal {epigastric/circumflex/pudendal} [K403]
+- External pudendal artery runs across nearby {pudendal artery/external pudendal/artery cross} [F109, K404]
+- The saphenous vein may be double {double/bifid/duplicat} [K404]
+STOP: stripper, stripping, strip the > Stop there. How far down do you strip, and what can go wrong? | 75
+! Only to about the knee, not to the ankle {knee/distal thigh/not to the ankle/hand breadth} [K404, F109]
+! Saphenous nerve injury if taken lower {saphenous nerve/nerve} [F109]
+! Confirms it has not entered the deep system through a perforator {deep/perforator + palpa/confirm/feel/deep/superficial/enter} [F110]
+- Does not force it; withdraws and rotates {force/withdraw/rotat/twist} [K405]
+- Passes a second stripper from below if blocked {second/from below/another/cut down} [K405]
+- Leaving the thigh vein behind raises recurrence {recur} [F109]
+- Head-down tilt, and avulsions first, reduce bleeding {head down/tilt/avuls/tourniquet} [F110]
+COMP during: Dark blood suddenly fills the groin wound. Talk me through it. | 75
+! Firm pressure with a swab {pressure/compress/swab/pack} [K403, F110]
+! No blind clips or repeated diathermy {blind/~ + clip/clamp/diathermy/forceps/panic} [K403, F110]
+- Head-down tilt {head down/trendelenburg/tilt/elevat} [F110]
+- Tells the anaesthetist and gets suction ready {anaesth/suction/team/inform} [K403, F110]
+- Waits about five minutes, then looks again {five minute/5 minute/minutes/wait/reassess} [F110]
+- Pressure on the femoral vein above and below, then repairs the tear {above and below/repair/sutur/prolene/proximal and distal} [K403, F110]
+- Calls for help, cross-matches blood and enlarges the wound {help/vascular/senior/cross match/enlarge/extend} [F110, K403]
+COMP during: Her short saphenous vein is also incompetent. How would you treat it, and what are the risks? | 75
+! Marks the junction by duplex, as its position varies {duplex/ultrasound/mark + vary/variable/junction/position/popliteal} [K405, F111]
+- Positions her prone {prone/face down} [K405, F111]
+! Protects the sural nerve {sural} [K405, F111]
+- Ligates just short of the popliteal vein, not digging deeply {short of/just before/before the junction/~/superficial to} [K405, F111]
+- Risks the popliteal artery, vein and tibial nerve {popliteal artery/popliteal vein/tibial nerve/popliteal} [K405, F111]
+COMP after: She has a numb patch along the inner calf. What is the cause? | 45
+! Saphenous nerve injury {saphenous nerve/saphenous/nerve} [F111]
+- Usually neuropraxia, and part of consent {neuropraxia/neurapraxia/temporary/recover/consent/warned} [K402]
+- More likely if stripped below the knee {below the knee/lower/ankle/strip} [F109]
+COMP after: Five years later the veins have come back. How do you assess and manage this? | 75
+! Duplex scan is essential {duplex/ultrasound/scan} [F110]
+! Incomplete junction ligation or new vessel growth {incomplete/missed/neovascular/inadequate/new vessel} [F110]
+- Retained thigh vein or a mid-thigh perforator {perforator/retained/not stripped/unstripped/left behind/residual} [F110]
+- Warns of higher morbidity and lower satisfaction {morbidity/complicat/risk/satisf/higher} [F110]
+- Reaches the femoral vein through unscarred tissue {unscarred/virgin/scar/lateral/femoral vein} [F110]
+- Strips the vein without reopening the groin if the groin is minor {without/strip/endovenous/avoid the groin} [F110]
+`],
+["bka","Below-knee amputation","A 68-year-old man with diabetes and peripheral arterial disease has wet gangrene of the forefoot. Revascularisation is not possible. He was walking with a stick last month.",`
+Q: How do you assess, consent and prepare him? | 75
+! Confirms that revascularisation has been considered {revascular/bypass/angioplasty/reconstruct/vascular opinion} [F75]
+! Recognises wet gangrene as urgent {urgent/emergency/sepsis/septic/life} [F75]
+! Aims to save the knee because he can walk {knee + walk/ambul/mobil/preserv/save/rehab/prosthe} [K475, F75]
+- Checks skin, temperature and blood supply at the chosen level {skin/temperature/doppler/perfus/pulse/blood supply/abpi/oxygen} [K471]
+- Consents for a higher amputation if needed {higher/proximal/above knee} [K472]
+- Antibiotics that cover Clostridia {antibiotic/penicillin/clostrid} [K472, K473]
+- Involves physiotherapy and the limb-fitting team {physio/prosthe/limb fit/rehab/multidisciplinary/mdt} [K471]
+- Warns about phantom sensation {phantom} [K473]
+OP: Take me through your below-knee amputation.
+- Marks the correct limb, and seals off the infected foot {mark/seal/cover/bag/correct side/correct limb} [K472, K475]
+! No tourniquet in peripheral arterial disease {tourniquet} [K475, F76]
+- Tibial stump of about 14 to 15 cm {14/15/12/third/tibial tuberosity/cm} [F76, F80]
+! Long posterior flap, about 1.5 times the leg diameter {posterior flap/burgess/long posterior} [F80]
+- Cuts the front straight down to bone with little undermining {anterior/front + bone/periost/transverse/incision/straight} [F80, K475]
+! Ligates anterior tibial, posterior tibial and peroneal vessels {anterior tibial/posterior tibial/peroneal/vessel + ligat/tie/transfix/divid} [K475, K476]
+- Bevels the front of the tibia {bevel/smooth/rasp/round} [K475, F80]
+! Cuts the fibula 1 cm higher {fibula + 1 cm/one cm/higher/shorter/proximal/one centimetre/above} [K475, F80]
+- Pulls nerves down, cuts cleanly and lets them retract {nerve + pull/cut/retract/divid/traction/clean} [K472, K476]
+- Thins the posterior muscle to taper the stump {thin/debulk/soleus/taper/trim/reduce} [F80]
+- Sutures muscle over bone, with a tension-free skin closure {muscle/myoplast/myodes/fascia + clos/sutur/tension/cover/over} [K476, F76]
+- Suction drain and padded dressing {drain/dressing} [K476, F80]
+STOP: flap, flaps > Stop there. Why a long posterior flap, and how do you protect its blood supply? | 75
+! The back of the calf has the better blood supply {blood supply/perfus/vascular/supply} [F80]
+! Keeps skin, deep fascia and muscle together {myocutaneous/musculocutaneous/fascia/muscle + together/skin/separate/attached/one/flap} [F76, F80]
+- Length about 1.5 times the limb diameter {1 5/one and a half/one point five/diameter} [F76, F80]
+- Does not undermine the edges {undermin} [K472]
+- Handles the flaps gently {gentl/handl/forceps/care} [K472]
+- Scar sits away from the end {scar/weight bearing/end of the stump} [F80]
+- Skew flap is an alternative {skew/equal flap/sagittal} [F80, K475]
+STOP: tibia, fibula, the bone, saw > Stop there. Where do you cut the bone, and what makes a good stump? | 75
+! About 14 to 15 cm of tibia, or one third of its length {14/15/12/third} [F76, F80, K475]
+! Less than 8 cm is hard to fit with a prosthesis {8/eight/too short/short} [F76, F80]
+! Bevelled tibia and shorter fibula {bevel/fibula} [K475, F80]
+- Too long gives poor muscle cover {too long/long + muscle/cover/heal} [K475]
+- Firm, rounded and tapering shape {conical/cone/round/taper/cylindrical/firm} [F76]
+- Covers the soft tissue while sawing, then washes out bone dust {irrigat/wash/bone dust/protect} [K472]
+COMP during: At your chosen level the muscle is grey and does not bleed. What do you do? | 60
+! Recognises that it is dead and will not heal {dead/necro/viab/ischaem/heal/perfus} [K472]
+! Excises dead muscle {excis/debrid/remov/resect} [K472]
+! Amputates at a higher level {higher/above knee/proximal/transfemoral} [K472, K473]
+- Above-knee is usually better than through-knee if the calf will not heal {above knee/through knee/transfemoral} [F81]
+- Leaves the wound open if viability is in doubt {open/delayed/second look/relook} [K472]
+COMP during: You find infection tracking up to your level of division. How do you close? | 60
+! Does not close the skin {~/open + clos/skin/wound/leave/primary} [K472]
+! Delayed closure at five to seven days {delay/5 to 7/five to seven/second stage/two stage/5 days/later} [K472]
+- Loosely brings muscle over saline gauze {loose/gauze/saline/pack} [K472]
+- Cultures and antibiotics {cultur/swab/antibiotic} [K472, K473]
+- No plaster cast {plaster/cast} [K472, K476]
+COMP after: On day five he has fever, more pain and a dark flap edge. What do you do? | 75
+! Takes down the dressing and inspects the wound {inspect/dressing/examin/wound} [K472]
+! Considers infection, haematoma or flap necrosis {infect/haematoma/necro} [K473]
+- Drains pus or haematoma in theatre {drain/evacuat/incis/washout} [K473]
+- Treats small necrosis conservatively {small/conservative/minor} [K473]
+! Wedge resection or a higher amputation for major necrosis {wedge/revis/higher/above knee/reamput/re amput} [K473]
+- Antibiotics {antibiotic} [K473]
+COMP after: The wound has healed. How do you get him walking, and what stump problems do you watch for? | 75
+! Physiotherapy to prevent hip and knee contractures {contracture/physio/flexion/prone} [K472, K473]
+- Stump bandaging to shape it {bandage/shap/stump sock/compress} [K472, K476]
+! Early referral for limb fitting {prosthe/limb fit/limb centre/fitting/pylon} [K472]
+- Phantom sensation and phantom pain {phantom} [K473, K474]
+- Painful neuroma {neuroma} [K473]
+- Knows that long-term survival is limited by arterial disease elsewhere {survival/mortality/cardiac/other leg/contralateral/cardiovascular} [F75]
+`],
+["liver","Laparotomy for liver injury","A 32-year-old pedestrian was hit by a car. Heart rate 135, blood pressure 75/40 despite transfusion. FAST shows free fluid around the liver.",`
+Q: What are your priorities before the incision? | 75
+! Airway, breathing and circulation by ATLS principles {atls/airway/abc/primary survey} [K298]
+! Immediate laparotomy because she is unstable with a positive FAST {laparotomy/theatre/operat + unstable/fast/immediate/urgent/emergency} [K298]
+- Keeps CT for stable patients {ct + stable/unstable/not/no} [K298]
+! Blood, plasma and platelets ready {blood/massive transfusion/mtp + plasma/ffp/platelet/product/massive/mtp} [K299, K24]
+- Watches for cold, acidosis and coagulopathy {coagulopath/hypotherm/acidosis/triad/clotting} [K299]
+- Experienced help, and an ICU bed {senior/consultant/help/icu/intensive care/hpb} [K298, K299]
+- If she were stable, would consider observation or embolisation {conservative/non operative/nonoperative/emboli} [K298]
+OP: Take me through your laparotomy and control of the liver.
+- Long midline incision, extended to the right if needed {midline + extend/right/long/xiph/incision} [K299]
+! Evacuates blood and packs the quadrants {pack/quadrant + evacuat/clot/blood/four/all} [K299, K31]
+! Compresses the liver with packs above and below {compress/press/pack + liver/above/below} [K299, F249]
+- Lets the anaesthetist catch up {anaesth} [K25]
+! Pringle manoeuvre if bleeding continues {pringle/hepatoduodenal/free edge} [K299, F249]
+- Ties or sutures visible bleeding vessels {ligat/sutur/tie/clip + vessel/bleed} [F250, K300]
+- Removes only clearly dead liver {debrid/devitali/devascular/dead/necro} [K299]
+! Packs around the liver instead of a major emergency resection {perihepatic/pack + resect/around/instead/leave/perihepatic/definitive} [K300, F250]
+- Checks duodenum, pancreas, spleen and bowel {duoden/pancrea/spleen/bowel/other injur} [K300]
+- Temporary closure with a planned return {temporary/relook/second look/return/planned/open abdomen/damage control} [K25, F254]
+- Drain if there is a bile leak {drain/bile} [K300]
+STOP: pack the liver, packs, perihepatic, pack around, packing, compress the liver > Stop there. Show me exactly how you pack a liver. What mistakes must you avoid? | 75
+! Packs around it, in front and behind, like a sandwich {around/above/below/behind/sandwich/front/superior/inferior} [F250, K300]
+! Never pushes packs into the tear {into the/inside the/laceration/tear + ~/never/extend/worse} [F250, K300]
+! Does not over-pack and compress the vena cava {vena cava/ivc/venous return/too tight/over pack/overpack} [F250]
+- Presses so that the torn edges close together {close/appos/edges/tear/vector/direction} [K31, F250]
+- Packs will not stop arterial bleeding {arter} [F250]
+- Waits for clotting products to work {clotting/ffp/plasma/platelet/wait} [K299]
+- Plans removal in about 24 to 72 hours {24/48/72/remov/relook} [F250, K300]
+STOP: pringle, inflow, hepatoduodenal, free edge > Stop there. Show me the Pringle manoeuvre. How long can you leave it, and what does continued bleeding mean? | 75
+! Clamps the free edge of the lesser omentum {free edge/lesser omentum/hepatoduodenal/porta/winslow/epiploic} [K299, F249]
+! Stops hepatic artery and portal vein flow {hepatic artery + portal} [K299, F249]
+! Continued bleeding means hepatic veins or vena cava {hepatic vein/vena cava/ivc/retrohepatic} [K299, F249]
+- Or an aberrant hepatic artery {aberrant/accessory/replaced/left gastric} [K299, F249]
+- Uses a non-crushing clamp {non crushing/noncrushing/soft/vascular clamp/satinsky/sling/tape/bowel clamp} [K299, F249]
+- Releases at intervals, for example 10 minutes after every 15, up to an hour {15/fifteen/intermittent/release/hour/60/45} [K300, F249]
+- Warns the anaesthetist before release {anaesth} [K300]
+COMP during: Dark blood wells up from behind the liver despite your clamp. What do you do? | 75
+! Retrohepatic vena cava or hepatic vein injury {retrohepatic/vena cava/ivc/hepatic vein/caval} [K300, F249]
+! Packs and compresses, and does not lift or rotate the liver {pack/compress/press} [F249, K31]
+! Calls for an experienced liver surgeon {hpb/hepatobiliary/liver surgeon/senior/consultant/help/specialist} [K300, F249]
+- Leaves vascular isolation to experts {isolation/exclusion/clamp above/above and below/bypass/shunt} [K300]
+- Transfers to a liver unit when there is a stable window {transfer/liver unit/refer/centre} [F249]
+COMP during: There is bile near the hilum and the bile duct is torn. She is cold and unstable. What do you do? | 60
+! Does not attempt reconstruction now {~/later/delay/no rush + repair/reconstruct/anastomos/now/definitive} [K300]
+! Leaves a drain to the site, with expert repair later {drain} [K300]
+- Roux-en-Y hepaticojejunostomy later if the damage is large {roux/hepaticojejunostomy/hepatico} [K300]
+- Repair over a T-tube is possible for a clean cut in a stable patient {t tube/tee tube/end to end} [K300]
+- Checks the duodenum and pancreas {duoden/pancrea/kocher} [K300]
+COMP after: Three hours later in ICU her abdomen is swelling and she collapses. What do you do? | 60
+! Suspects further bleeding {bleed/haemorrhage} [K301]
+! Resuscitates with blood, and corrects clotting {blood/transfus/resusc + ffp/plasma/clotting/platelet/coagul/blood} [K301]
+- Considers sepsis {sepsis/septic/infect} [K301]
+- CT or angiogram with embolisation if arterial and stable enough {ct/angiogra/emboli} [K301]
+! Re-explores early if in doubt {theatre/re explor/reexplor/re laparotomy/relaparotomy/operat/laparotomy} [K301]
+COMP after: It is day two, and packs are still around the liver. What is your plan? | 75
+! Removes packs at about 24 to 72 hours once warm and clotting is corrected {24/48/72/warm/clotting/stable + remov/pack/relook/return} [F250, K300]
+! Antibiotics while packs are in {antibiotic} [K301]
+- Discusses transfer to a liver unit {transfer/liver unit/hpb/specialist/refer} [K301, F250]
+- Contrast CT before going back {ct/angiogra} [K300]
+- Soaks the packs and removes them slowly {soak/saline/wet/slow/gentl} [K301]
+- Looks for bile leak, abscess or dead liver {bile/abscess/necro/collection/infect} [K301]
+`],
+["thoracotomy","Emergency thoracotomy","A 24-year-old man has a stab wound just medial to the left nipple. Blood pressure is 60, his neck veins are distended and ultrasound shows pericardial fluid. He loses output as you assess him.",`
+Q: What is the diagnosis, and what do you do right now? | 75
+! Cardiac tamponade {tamponade} [K27, F147]
+! Immediate thoracotomy, as he lost output within the last 10 minutes after a penetrating wound {thoracotomy + immediate/now/emergency/urgent/resuscitative/10 minute/penetrating} [K27]
+- Does it in the emergency department if he cannot be moved {emergency department/resus/ed/casualty/not move} [K27]
+! Does not rely on needle pericardial aspiration {pericardiocentesis/aspirat/needle} [F147]
+- Knows that outcome is worse after blunt injury or a long time without circulation {blunt/downtime/down time/prolonged/prognosis/outcome} [K27]
+- Does not wait for a double-lumen tube or cardiac team {wait/delay/double lumen/cardiothoracic} [K27]
+- Names other indications, such as over 1.5 litres from the drain or over 200 ml an hour {1 5/1500/200/massive haemothorax/air leak} [K27]
+OP: Take me through your emergency thoracotomy.
+- Supine with arms out, and a rapid skin preparation {supine/arms/crucifix/cruciform/prep} [K27]
+! Left anterolateral thoracotomy in the fifth space {left/anterolateral/antero lateral + fifth/5th/5/space} [K27, F143]
+- Cuts from the sternum to the axillary line {sternum/axillary/axilla} [K27]
+- Divides intercostal muscle on the upper border of the rib {upper border/above the rib/intercostal} [K27, F143]
+- Asks for ventilation to stop as the pleura is opened {ventilat/lung down/apnoea/disconnect} [K27]
+- Rib retractor, and clears clot {retractor/spreader/finochietto/clot} [K28]
+! Opens the pericardium in front of the phrenic nerve {pericardi + phrenic/anterior/open} [K28, F147]
+! Puts a finger on the cardiac wound {finger/digital/thumb} [K28, F147]
+- Sutures the wound with pledgets {sutur/stitch/prolene/pledget} [K28, F147]
+! Extends to a clamshell if access is poor {clamshell/clam shell/across the sternum/bilateral} [K28, F143]
+- Internal cardiac massage and compression of the descending aorta {massage/aorta/compress} [K29]
+- Ties the internal mammary arteries {mammary/internal thoracic} [K28, F143]
+- Leaves the pericardium open and places chest drains {drain/pericardium open/leave the pericardium} [K29]
+STOP: pericardi > Stop there. You are at the pericardium. How do you open it safely, and what do you expect to see? | 75
+! In front of and parallel to the phrenic nerve {phrenic + anterior/parallel/front/avoid/2 cm/protect/identif} [K28, F147]
+! Lifts it with forceps before cutting, or nicks it with a blade if tense {lift/tent/forceps/grasp/haemostat/nick/blade/scissor/pick} [K28]
+- Long vertical opening to deliver the clot and heart {long/vertical/longitudinal/extend/deliver/wide} [K28]
+- A bulging, purple sac means tamponade {bulg/purple/tense/blue/dark} [K28]
+! Relieving it lets the heart fill, so output improves {fill/output/improv/pressure/relie} [F147]
+STOP: suture, stitch, prolene, repair the heart, close the hole > Stop there. There is a hole in the right ventricle. How do you close it, and what must you not catch? | 75
+! Finger control first {finger/digital/thumb} [K28, F147]
+! Buttressed sutures with pledgets, 2/0 or 3/0 {pledget/buttress/mattress/prolene/polypropylene/teflon} [K28, F147]
+! Avoids the coronary arteries, passing sutures beneath them {coronary} [K28, F147]
+- Atrial wound: side-biting clamp or a Foley balloon {atri/side biting/foley/satinsky/balloon} [K28, F147]
+- Checks the back of the heart for a second hole {back/posterior/through and through/exit/second hole} [F147]
+- Ties a cut coronary if no cardiac help is available {tie/ties/ligat + coronary} [K28]
+COMP during: The hole is closed, but the heart is empty and barely contracting. What do you do? | 75
+! Fills the circulation with blood {blood/transfus/fill/volume} [K29]
+! Two-handed internal massage at 60 a minute or more {massage/two hand/both hands/internal/60} [K29]
+! Compresses the descending aorta {aorta} [K29]
+- Internal defibrillation at 10 to 30 joules for ventricular fibrillation {defibrillat/shock/joule/paddle} [K29]
+- Stops if the heart is full and still has no output {stop/futile/cease/no output} [K29]
+COMP during: The lung is also pouring blood and air from the stab track. How do you control it? | 75
+! Controls the hilum with fingers or a soft clamp {hilum/hilar} [K28, F146]
+! Warns the anaesthetist of one-lung ventilation and right heart strain {anaesth/one lung/right heart} [K28]
+- Divides the inferior pulmonary ligament {pulmonary ligament/inferior pulmonary/mobilis} [K28]
+! Opens the track and ties the vessel, not just oversewing the surface {tractotomy/open the tract/open the track/opens the tract/opens the track/lay open/stapler} [K28]
+- Stapled lung-sparing resection {wedge/resect/stapl/non anatomical} [K29]
+- Pneumonectomy only as a last resort {pneumonectomy} [K29, F146]
+- Checks intercostal and internal mammary arteries {intercostal/mammary} [K28, F146]
+COMP after: That night the chest drain gives 300 ml an hour and his haemoglobin is falling. What do you do? | 60
+! Returns to theatre and re-opens the chest {re open/reopen/theatre/re explor/reexplor/re thoracotomy/rethoracotomy/operat} [K30]
+! Corrects clotting with blood products {clotting/coagul/ffp/plasma/platelet/blood product/transfus} [K30]
+- Uses about 250 ml an hour as the trigger {250/200/per hour/threshold} [K30]
+- Looks at every possible bleeding source {source/intercostal/mammary/all/every/suture line} [K30]
+COMP after: On day six he has a swinging fever and fluid in the chest. What is this, and how do you treat it? | 60
+! Empyema {empyema} [K30]
+! Drains it, under ultrasound if needed {drain/aspirat/ultrasound/tap} [K30]
+- Caused by retained blood {retained/haemothorax/residual/clot} [K30]
+- Thoracoscopic washout if drainage fails {vats/thoracoscop/video} [K30]
+- Thoracotomy and decortication once established {decorticat} [K30]
 `]];
 /* Phone features: speech in, speech out, and storage on this device only */
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem("viva."+k))??d}catch{return d}},set(k,v){localStorage.setItem("viva."+k,JSON.stringify(v))}};
@@ -457,13 +829,21 @@ const nm=s=>String(s).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,
 const NEG=["not","dont","never","avoid","without","stop","wont","wouldnt","no","instead"];
 const dist=(a,b)=>{let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let q=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,q+(a[i-1]!==b[j-1]));q=t}}return r[b.length]};
 /* index of the first word that matches a term: short terms need the exact word, long ones allow small mishearings */
-const findTerm=(W,term)=>{const t=nm(term).split(" ");for(let i=0;i+t.length<=W.length;i++){if(t.every((x,j)=>{const w=W[i+j];if(x.length<=3||j<t.length-1)return w===x;if(w.startsWith(x))return true;return t.length===1&&x.length>=7&&w.length>=x.length-1&&w[0]===x[0]&&dist(w.slice(0,x.length),x)<=(x.length>=10?2:1)}))return i}return -1};
+const findTerm=(W,term)=>{const t=nm(term).split(" ");for(let i=0;i+t.length<=W.length;i++){if(t.every((x,j)=>{const w=W[i+j];if(x.length<=3||j<t.length-1)return w===x||x.length===3&&w===x+"s";if(w.startsWith(x))return true;return t.length===1&&x.length>=7&&w.length>=x.length-1&&w[0]===x[0]&&dist(w.slice(0,x.length),x)<=(x.length>=10?2:1)}))return i}return -1};
 const SKIP=new Set("with that this from into they them their there which when where before after about such only used uses using should would could have been being your than then also each other more most over under while does make takes take gives give checks check".split(" "));
 const score=(p,text)=>{const W=nm(text).split(" ").filter(Boolean),raw=text.trim().split(/\s+/);if(!W.length)return[0,""];let at=-1,hit=0,n,real=0;
  if(p.k){const G=p.k.split("+").map(g=>g.trim());n=G.length;for(const g of G){const neg=g.startsWith("~"),T=[...(neg?NEG:[]),...g.replace("~","").split("/").map(x=>x.trim()).filter(Boolean)];let i=-1;for(const t of T){i=findTerm(W,t);if(i>=0)break}if(i>=0){hit++;if(!neg){real++;if(at<0)at=i}}}
   if(!real)return[0,""]}
  else{const T=[...new Set(nm(p.x).split(" ").filter(w=>w.length>3&&!SKIP.has(w)))].map(w=>w.length>6?w.slice(0,-2):w);n=T.length||1;for(const t of T){const i=findTerm(W,t);if(i>=0){hit++;if(at<0)at=i}}hit=hit/n>=.6?n:hit/n>=.3?n/2:0}
  const st=hit>=n?2:hit*2>=n?1:0;return[st,st&&at>=0?raw.slice(Math.max(0,at-4),at+7).join(" "):""]};
+const TYPES=[["operative","Operative","Take the examiner through an operation"],["pathology","Pathology","Discuss diseases and specimens"],["principles","Principles of Surgery","Discuss the basis of safe surgical care"]];
+const GROUPS=[["hpb","Hepatobiliary"],["ugi","Upper GI"],["colorectal","Colorectal"],["vascular","Vascular"],["breast","Breast & Endocrine"],["trauma","Trauma"],["others","Others"]];
+const GOF={chole:"hpb",hernia:"others",hemi:"colorectal",ulcer:"ugi",thyroid:"breast",trauma:"trauma",aaa:"vascular",embolectomy:"vascular",varicose:"vascular",bka:"vascular",liver:"trauma",thoracotomy:"trauma"};
+/* stations added after the first release: older stations.json files get them automatically */
+const V2=["aaa","embolectomy","varicose","bka","liver","thoracotomy"];
+const nameOf=(L,k)=>L.find(x=>x[0]===k)?.[1]||"";
+/* stations saved before there were types count as operative */
+const place=x=>({...x,cat:nameOf(TYPES,x.cat)?x.cat:"operative",grp:nameOf(GROUPS,x.grp)?x.grp:GOF[x.id]||"others"});
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const LIMIT=600,OPEND=300;
 const parse=t=>{const B=[];for(let l of t.split("\n")){l=l.trim();if(!l)continue;let m;
@@ -473,24 +853,29 @@ const parse=t=>{const B=[];for(let l of t.split("\n")){l=l.trim();if(!l)continue
 const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const ref=r=>r.split(",").map(x=>{const m=x.trim().match(/^([KF])(\d+)$/);return m?(m[1]==="K"?"Kirk p. ":"Farquharson p. ")+m[2]:x.trim()}).join(", ");
 const base=RAW.map(([id,name,sc,body])=>({id,name,sc,body:body.trim()}));
-let S={view:"home",sid:"chole",voice:SET.voice,blk:[],log:[],done:[],order:[],cur:0,el:0,bt:0,txt:"",line:"",res:[],errs:[],probed:false,resume:false,aid:null,at:null,edit:null,open:null};
+const GO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+let S={cat:"operative",pc:"operative",g:"",view:"welcome",sid:"chole",voice:SET.voice,blk:[],log:[],done:[],order:[],cur:0,el:0,bt:0,txt:"",line:"",res:[],errs:[],probed:false,resume:false,aid:null,at:null,edit:null,open:null};
 let tries=[],store=null,dict,samp,tts,listening=false,busy=false,thinking=false,run=0,unsaved=false,lastT=0,deb;
-let LIST=base;const stations=()=>LIST;
+let LIST=base.map(place);const stations=()=>LIST;
 const cur=()=>stations().find(s=>s.id===S.sid)||stations()[0];
 const pct=a=>{let g=0,t=0;for(const r of a)if(r.st)r.p.forEach((p,i)=>{const w=p.c?2:1;t+=w;g+=w*r.st[i]/2});return t?Math.round(100*g/t):0};
 const critMiss=a=>a.flatMap(r=>r.st?r.p.filter((p,i)=>p.c&&r.st[i]===0):[]);
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 let nt;const note=m=>{const n=$("#note");n.textContent=m;n.hidden=false;clearTimeout(nt);nt=setTimeout(()=>n.hidden=true,6000)};
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>';
-const kind=b=>({Q:"Preparation",OP:"The operation",STOP:"Critical point"})[b.k]||(b.w==="during"?"Complication during surgery":b.w==="after"?"Complication after surgery":"Complication");
+const JD=b=>["STOP","COMP","ASK"].includes(b.k);
+const kind=b=>({ASK:"Question",Q:"Preparation",OP:"The operation",STOP:"Critical point"})[b.k]||(b.w==="during"?"Complication during surgery":b.w==="after"?"Complication after surgery":"Complication");
 const talk=(log,open)=>log.length?`<details ${open?"open":""}><summary>Transcript</summary>${log.map(l=>`<p class="say"><b>${l.w==="ex"?"Examiner":"You"}</b> ${esc(l.x)}</p>`).join("")}</details>`:"";
 
 const V={
-home(){const s=cur(),B=parse(s.body),n=k=>B.filter(b=>b.k===k).length;return `<section class="band drape"><div class="stage"><div><h1>${esc(s.name)}</h1><p>${esc(s.sc)}</p><p class="soft">10 minutes. Your time to shine.</p>
+welcome(){return `<section class="drape wel"><div><h1>Welcome</h1><p>It is my hope that this app will help you to practise for your viva and build your confidence for the exam.</p><p>It is free to use. In return, please pray for me, my family and everyone, that we all find happiness and success.</p><button class="start" data-a="start" id="start"><svg viewBox="16 16 72 74" aria-hidden="true"><path d="M27 19h46a11 11 0 0 1 11 11v32a11 11 0 0 1-11 11H51L35 87V73h-8a11 11 0 0 1-11-11V30a11 11 0 0 1 11-11z" fill="var(--go)"/><g transform="translate(50 46) rotate(45)"><rect x="-4" y="0" width="8" height="27" rx="3" fill="var(--drape)"/><path d="M-2 5h4M-2 9h4M-2 13h4" stroke="var(--go)" stroke-width="1.5"/><rect x="-2.6" y="-4" width="5.2" height="5" fill="var(--drape)"/><path d="M-4 -4C-4.5 -14 -2 -23 4 -29V-4Z" fill="var(--ongo)"/></g></svg>Start</button></div><small>© 2026 Mohd Nur Afiq</small></section>`},
+home(){return `<section class="band drape"><h1>Stations</h1></section><section class="band" style="padding-top:8px">${TYPES.map(([k,n,d])=>{const c=stations().filter(x=>x.cat===k).length;return `<button class="pick op type" data-a="cat" data-v="${k}"><span><h3>${n}</h3><span class="soft">${d}. ${c?`${c} ${c>1?"stations":"station"}`:"Coming soon"}.</span></span>${GO}</button>`}).join("")}</section>`},
+list(){const L=stations().filter(x=>x.cat===S.cat),op=S.cat==="operative",row=x=>{const l=tries.filter(t=>t.sid===x.id);return `<button class="pick op" data-a="pick" data-v="${esc(x.id)}"><span><h3>${esc(x.name)}</h3><span class="soft">${l.length?`Last score ${+l[0].pct}%, best ${Math.max(...l.map(t=>+t.pct))}%, ${l.length} ${l.length>1?"attempts":"attempt"}`:"Not attempted"}</span></span>${GO}</button>`};
+return `<section class="band drape"><h1>${op?"Choose a specialty":esc(nameOf(TYPES,S.cat))}</h1><div class="row" style="margin-top:18px"><button data-a="home">All stations</button>${L.length>1?'<button data-a="random">Surprise me</button>':""}</div></section>
+<section class="band" style="padding-top:8px">${op?GROUPS.map(([k,n])=>{const g=L.filter(x=>x.grp===k),o=S.g===k&&g.length;return g.length?`<button class="pick op grp" data-a="grp" data-v="${k}" aria-expanded="${!!o}"><span><h2>${esc(n)}</h2><span class="soft">${g.length} ${g.length>1?"operations":"operation"}</span></span>${GO}</button>${o?`<div class="sub">${g.map(row).join("")}</div>`:""}`:`<div class="pick op grp none"><span><h2>${esc(n)}</h2><span class="soft">No operations yet</span></span></div>`}).join(""):L.length?L.map(row).join(""):'<p style="padding-top:20px">Stations for this section are coming soon.</p>'}</section>`},
+station(){const s=cur();return `<section class="band drape full"><div class="stage"><div><button data-a="back">Back to ${esc(nameOf(TYPES,s.cat))}</button><h1>${esc(s.name)}</h1><p>${esc(s.sc)}</p><p class="soft">10 minutes. Your time to shine.</p>
 <div class="row"><button data-a="voice" aria-pressed="${S.voice}">Examiner voice: ${S.voice?"on":"off"}</button><button data-a="auto" aria-pressed="${SET.auto}">Microphone opens by itself: ${SET.auto?"on":"off"}</button></div><label for="acc" class="acc">Your accent <select id="acc">${[["en-GB","British"],["en-SG","Singaporean"],["en-IN","Indian"],["en-US","American"],["en-AU","Australian"]].map(([v,n])=>`<option value="${v}" ${v===SET.acc?"selected":""}>${n} English</option>`).join("")}</select></label></div>
-<div class="hole"><button class="mic" data-a="begin" id="begin">${MIC}Begin viva</button></div></div></section>
-<section class="band"><div class="row" style="margin-bottom:18px"><h2 style="margin-right:auto">Choose a station</h2><button data-a="random">Surprise me</button></div>
-${stations().map(x=>{const l=tries.filter(t=>t.sid===x.id);return `<div class="st ${x.id===s.id?"sel":""}"><button class="pick" data-a="pick" data-v="${esc(x.id)}" aria-pressed="${x.id===s.id}"><h3>${esc(x.name)}</h3><span class="soft">${l.length?`Last score ${+l[0].pct}%, best ${Math.max(...l.map(t=>+t.pct))}%, ${l.length} ${l.length>1?"attempts":"attempt"}`:"Not attempted"}</span></button></div>`}).join("")}</section>`},
+<div class="hole"><button class="mic" data-a="begin" id="begin">${MIC}Begin viva</button></div></div></section>`},
 viva(){const b=S.blk[S.cur];return `<section class="band drape ${b.k==="STOP"?"halt":""}"><div class="stage"><div><div class="row"><span class="clock" id="clock">${mmss(LIMIT-S.el)}</span><span class="soft">left. ${esc(kind(b))}</span></div><h1 class="ask" id="line">${esc(S.line)}</h1>
 <div class="row"><button data-a="say" ${tts?"":"hidden"}>Repeat</button></div></div>
 <div class="hole"><button class="mic" data-a="mic" id="mic">${MIC}<span id="mict">Answer</span></button><p class="soft" id="mich" role="status"></p></div></div></section>
@@ -500,19 +885,23 @@ verdict(){const v=S.ver,b=S.blk[v.b];return `<section class="band drape ${v.g<2?
 <section class="band gap"><p class="soft">She asked</p><h3>${esc(b.q)}</h3><h2>Expected answer</h2><div>${b.p.map((p,j)=>`<div class="pt"><b class="s${v.m[j]}">${["Not heard","Partly","Said"][v.m[j]]}</b><div>${esc(p.x)}${p.c?' <span class="crit">Critical</span>':""}${p.r?`<div class="ev">${esc(ref(p.r))}</div>`:""}</div></div>`).join("")}</div><div class="row"><button class="txt" data-a="end">End viva and mark</button></div></section>`},
 report(){const t=S.open,a=t?t.qs:S.res,left=a.filter(x=>!x.st&&!x.err).length,cm=critMiss(a),errs=(t?t.errs:S.errs)||[],name=t?t.name:cur().name,miss=t?t.missed||[]:S.blk.filter((_,i)=>!S.done.includes(i)),el=t?t.el:S.el;
 return `<section class="band drape"><div class="stage"><div><p class="soft">Viva report</p><h1>${esc(name)}</h1><p>${left?"Marking your answers.":cm.length?`${cm.length} critical ${cm.length>1?"points":"point"} missed`:"No critical point fully missed"}</p>
-<div class="row">${t?'<button data-a="progress">Back to progress</button>':'<button class="go" data-a="begin">Repeat this station</button><button data-a="home">Choose another</button>'}</div></div><div class="hole"><div class="big">${left?"...":pct(a)+"%"}</div><p class="soft">${a.length} of ${a.length+miss.length} parts reached${el?`, ${mmss(el)} used`:""}</p></div></div></section>
+<div class="row">${t?'<button data-a="progress">Back to progress</button>':'<button class="go" data-a="begin">Repeat this station</button><button data-a="back">Choose another</button>'}</div></div><div class="hole"><div class="big">${left?"...":pct(a)+"%"}</div><p class="soft">${a.length} of ${a.length+miss.length} parts reached${el?`, ${mmss(el)} used`:""}</p></div></div></section>
 <section class="band gap">${errs.length?`<h2>Check what you said</h2><ul>${errs.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`:""}${cm.length?`<h2>Say these next time</h2><ul>${cm.map(p=>`<li>${esc(p.x)}${p.r?` <span class="soft">${esc(ref(p.r))}</span>`:""}</li>`).join("")}</ul>`:""}
 <h2>Part by part</h2><p class="soft" style="max-width:72ch">These are suggested marks, found by listening for key words. Read what you said under each point and press any mark that is wrong to change it.</p>${a.map((r,i)=>`<details><summary>${r.k?esc(kind(r))+": ":""}${esc(r.q)} ${r.st?`<span class="hot">${pct([r])}%</span>`:""}</summary><div class="gap" style="padding-top:14px">${marked(r,i,!!t)}</div></details>`).join("")}
 ${miss.length?`<h2>Not reached</h2><p class="soft">These are not counted in your score.</p>${miss.map(b=>`<details><summary>${esc(b.q)}</summary><ul>${b.p.map(p=>`<li>${esc(p.x)}${p.c?' <span class="crit">Critical</span>':""}${p.r?` <span class="soft">${esc(ref(p.r))}</span>`:""}</li>`).join("")}</ul></details>`).join("")}`:""}
 ${talk((t?t.log:S.log)||[])}${unsaved?'<p class="soft">This attempt is not saved, because storage is unavailable in this view.</p>':""}</section>`},
-progress(){const miss={};for(const t of tries)for(const r of t.qs)r.p.forEach((p,i)=>{const m=miss[t.name+"|"+p.x]??={x:p.x,n:t.name,c:p.c,r:p.r,miss:0,seen:0};m.seen++;if(r.st[i]===0)m.miss++});
-const top=Object.values(miss).filter(m=>m.miss).sort((a,b)=>b.miss*(b.c?2:1)-a.miss*(a.c?2:1)).slice(0,10);
-return `<section class="band gap"><h1>Progress</h1><div class="row"><button data-a="backup">Save a backup file</button><button data-a="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup file"></div><p class="soft">Scores are kept only in this browser.</p>${tries.length?`<div class="two"><div><h2 style="margin-bottom:12px">Attempts</h2>${tries.map(t=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><button class="pick" data-a="open" data-v="${esc(t.id)}"><div class="row"><b style="margin-right:auto">${esc(t.name)}</b><b>${+t.pct}%</b></div><div class="bar"><i style="width:${+t.pct}%"></i></div><span class="soft">${new Date(t.at).toLocaleString([], {day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}, ${t.qs.length} parts</span></button></div>`).join("")}</div>
-<div><h2 style="margin-bottom:12px">Points you miss most</h2>${top.map(m=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><b>${esc(m.x)}</b><br><span class="soft">${esc(m.n)}, missed ${m.miss} of ${m.seen}${m.r?". "+esc(ref(m.r)):""}</span>${m.c?' <span class="crit">Critical</span>':""}</div>`).join("")||'<p class="soft">Nothing missed so far.</p>'}</div></div>`:'<p>Finish a viva and your scores and most-missed points will collect here.</p><button class="go" data-a="home">Choose a station</button>'}</section>`}};
+progress(){const of=t=>place(stations().find(x=>x.id===t.sid)||{id:t.sid,cat:t.cat,grp:t.grp}),all=tries.map(t=>({...t,...(({cat,grp})=>({cat,grp}))(of(t))})),T=all.filter(t=>t.cat===S.pc),miss={};
+for(const t of T)for(const r of t.qs)r.p.forEach((p,i)=>{const m=miss[t.name+"|"+p.x]??={x:p.x,n:t.name,c:p.c,r:p.r,miss:0,seen:0};m.seen++;if(r.st[i]===0)m.miss++});
+const top=Object.values(miss).filter(m=>m.miss).sort((a,b)=>b.miss*(b.c?2:1)-a.miss*(a.c?2:1)).slice(0,10),avg=a=>Math.round(a.reduce((n,t)=>n+t.pct,0)/a.length),bar=n=>`<div class="bar"><i style="width:${+n}%"></i></div>`;
+return `<section class="band drape"><h1>Progress</h1><div class="row" style="margin-top:18px" role="group" aria-label="Station type">${TYPES.map(([k,n])=>`<button data-a="ptab" data-v="${k}" aria-pressed="${S.pc===k}">${n}</button>`).join("")}</div></section>
+<section class="band gap">${T.length?`${S.pc==="operative"?`<h2>Average by specialty</h2><div>${GROUPS.map(([k,n])=>{const g=T.filter(t=>t.grp===k);return `<div class="av"><div class="row"><b style="margin-right:auto">${esc(n)}</b><span ${g.length?"":'class="soft"'}>${g.length?`<b>${avg(g)}%</b> from ${g.length} ${g.length>1?"attempts":"attempt"}`:"Not attempted"}</span></div>${g.length?bar(avg(g)):""}</div>`}).join("")}</div>`:`<h2>Average ${avg(T)}% from ${T.length} ${T.length>1?"attempts":"attempt"}</h2>`}
+<div class="two"><div><h2 style="margin-bottom:12px">Attempts</h2>${T.map(t=>`<div class="av"><button class="pick" data-a="open" data-v="${esc(t.id)}"><div class="row"><b style="margin-right:auto">${esc(t.name)}</b><b>${+t.pct}%</b></div>${bar(t.pct)}<span class="soft">${S.pc==="operative"?esc(nameOf(GROUPS,t.grp))+", ":""}${new Date(t.at).toLocaleString([], {day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}</span></button></div>`).join("")}</div>
+<div><h2 style="margin-bottom:12px">Points you miss most</h2>${top.map(m=>`<div class="av"><b>${esc(m.x)}</b><br><span class="soft">${esc(m.n)}, missed ${m.miss} of ${m.seen}${m.r?". "+esc(ref(m.r)):""}</span>${m.c?' <span class="crit">Critical</span>':""}</div>`).join("")||'<p class="soft">Nothing missed so far.</p>'}</div></div>`:`<p>Finish ${S.pc==="operative"?"an":"a"} ${esc(nameOf(TYPES,S.pc))} viva and your scores and most-missed points will collect here.</p><button class="go" data-a="cat" data-v="${S.pc}">Go to ${esc(nameOf(TYPES,S.pc))}</button>`}
+<h2>Backup</h2><p class="soft">Scores are kept only in this browser. A backup covers every section.</p><div class="row"><button data-a="backup">Save a backup file</button><button data-a="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup file"></div></section>`}};
 const marked=(a,i,ro)=>!a.st?`<p>${a.err?esc(a.err):"Waiting to be marked."}</p>${a.err?`<div class="row"><button data-a="retry">Try marking again</button><button data-a="self" data-v="${i}">Mark it myself</button></div>`:""}`:
 `${a.fb?`<p style="max-width:70ch">${esc(a.fb)}</p>`:""}<div>${a.p.map((p,j)=>`<div class="pt"><button class="s${a.st[j]}" ${ro?"disabled":`data-a="flip" data-v="${i},${j}" title="Change this mark"`}>${["Missed","Partial","Said"][a.st[j]]}</button><div>${esc(p.x)}${p.c?' <span class="crit">Critical</span>':""}${a.ev?.[j]?`<div class="ev">You said: ${esc(a.ev[j])}</div>`:""}${p.r?`<div class="ev">${esc(ref(p.r))}</div>`:""}</div></div>`).join("")}</div>${ro?"":'<p class="soft"><small>Disagree with a mark? Press it to change it.</small></p>'}`;
 
-const draw=top=>{const op=[...document.querySelectorAll("#app details")].map(d=>d.open);$("#app").innerHTML=V[S.view]();if(!top)document.querySelectorAll("#app details").forEach((d,i)=>{if(op[i])d.open=true});
+let was="";const draw=top=>{if(S.view!==was){try{history[was?"pushState":"replaceState"]({v:S.view},"")}catch{}was=S.view}document.body.classList.toggle("hi",S.view==="welcome");const op=[...document.querySelectorAll("#app details")].map(d=>d.open);$("#app").innerHTML=V[S.view]();if(!top)document.querySelectorAll("#app details").forEach((d,i)=>{if(op[i])d.open=true});
  for(const[b,v]of[["#nhome","home"],["#nprog","progress"]])S.view===v?$(b).setAttribute("aria-current","page"):$(b).removeAttribute("aria-current");
  if(S.view==="viva"){micUI();clockUI()}if(top)scrollTo(0,0)};
 const micUI=()=>{const b=$("#mic");if(!b)return;b.classList.toggle("on",listening);$("#mict").textContent=thinking?"Wait":listening?"Finish":"Answer";b.disabled=!dict||thinking;$("#done").disabled=thinking;
@@ -531,16 +920,16 @@ const ask=(i,lead="",line)=>{S.cur=i;S.probed=false;if(!S.done.includes(i))S.don
 const take=async()=>{hush();await stopMic();const x=($("#ans")?.value??S.txt).trim();if(x)S.log.push({w:"me",b:S.cur,x});S.txt="";const e=$("#ans");if(e){e.value="";e.blur()}return x};
 const advance=(lead="")=>{const k=S.blk[S.cur].k;
  if(k==="STOP"&&S.resume&&S.el<OPEND){S.resume=false;return ask(S.blk.findIndex(b=>b.k==="OP"),"","Thank you. Assume that is dealt with. Carry on with the operation from there.")}
- S.resume=false;const n=left("Q")[0]??left("OP")[0]??left("STOP")[0]??left("COMP")[0];
+ S.resume=false;const n=left("Q")[0]??left("ASK")[0]??left("OP")[0]??left("STOP")[0]??left("COMP")[0];
  n===undefined?finish("Thank you. That completes the station."):ask(n,lead||(S.blk[n].k==="COMP"?"Let us move on.":""))};
 const words=()=>S.log.filter(l=>l.w==="me"&&S.blk[l.b].k==="OP").concat({x:S.txt}).reduce((n,l)=>n+l.x.split(/\s+/).filter(Boolean).length,0);
 /* runs at a pause in speech: interrupt at a critical point, or move on when time for this part is over */
 const check=async()=>{if(busy||S.view!=="viva"||!S.txt.trim())return;const b=S.blk[S.cur],r=run;let go;
  if(b.k==="OP"){const T=" "+norm(S.txt),hit=words()>=12?left("STOP").map(i=>[i,Math.min(...S.blk[i].kw.map(k=>{const p=T.indexOf(" "+k);return p<0?1e9:p}))]).filter(x=>x[1]<1e9).sort((a,b)=>a[1]-b[1])[0]:null;
   if(hit)go=()=>{S.resume=true;ask(hit[0])};else if(S.el>=OPEND)go=()=>advance("Let me stop you there.")}
- else if(S.bt>b.t)go=()=>b.k==="STOP"||b.k==="COMP"?verdict():advance("Thank you. Moving on.");
+ else if(S.bt>b.t)go=()=>JD(b)?verdict():advance("Thank you. Moving on.");
  if(!go)return;busy=true;await take();busy=false;if(r===run&&S.view==="viva")go()};
-const PRESS=["Is there anything else essential that you would do here?","You have left out something important. What is it?","Before we move on, what else must you not forget?"];
+const PRESS=["Is there anything else essential?","You have left out something important. What is it?","Before we move on, what else must you not forget?"];
 const probe=b=>b.p.some(p=>p.c&&score(p,partText(S.cur))[0]<2)?PRESS[S.log.length%PRESS.length]:"";
 /* steps of the operation and the critical points are marked on the same words, since they overlap */
 const partText=i=>{const op=k=>k==="OP"||k==="STOP";return S.log.filter(l=>l.w==="me"&&(l.b===i||S.blk[i].k==="OP"&&op(S.blk[l.b].k))).map(l=>l.x).join(" ")};
@@ -554,11 +943,11 @@ const verdict=()=>{const i=S.cur,b=S.blk[i],own=S.log.filter(l=>l.w==="me"&&l.b=
  const n=++sayN;if(S.voice&&tts)tts.speak(S.line).then(()=>setTimeout(()=>{if(n===sayN&&SET.auto&&S.view==="verdict")A.cont()},1800),()=>{})};
 const answered=async()=>{if(busy||S.view!=="viva")return;busy=true;const r=run,b=S.blk[S.cur],x=await take();
  if(r!==run||S.view!=="viva"){busy=false;return}
- if((b.k==="STOP"||b.k==="COMP")&&!S.probed&&x&&S.el<LIMIT-40){const q=probe(b);
+ if((JD(b))&&!S.probed&&x&&S.el<LIMIT-40){const q=probe(b);
   if(q){S.probed=true;busy=false;return speakAs(q)}}
- busy=false;b.k==="STOP"||b.k==="COMP"?verdict():advance()};
+ busy=false;JD(b)?verdict():advance()};
 const finish=async line=>{await take();run++;awake(false);S.res=S.done.map(i=>{const b=S.blk[i];return{q:b.q,k:b.k,w:b.w,p:b.p,b:i,text:S.log.filter(l=>l.w==="me"&&l.b===i).map(l=>l.x).join(" ")}});S.errs=[];S.open=null;
- if(!S.log.some(l=>l.w==="me")){S.view="home";draw(true);return note("No answer was recorded, so nothing was marked.")}
+ if(!S.log.some(l=>l.w==="me")){S.view="station";draw(true);return note("No answer was recorded, so nothing was marked.")}
  S.view="report";draw(true);if(line&&S.voice&&tts)tts.speak(line,{language:"en"}).catch(()=>{});mark()};
 setInterval(()=>{const n=Date.now(),d=(n-lastT)/1000;lastT=n;if(S.view!=="viva"||thinking)return;S.el+=d;S.bt+=d;clockUI();if(S.el>=LIMIT&&!busy){S.el=LIMIT;busy=true;finish("Time. Thank you.").finally(()=>busy=false)}},500);
 
@@ -566,17 +955,19 @@ const mark=()=>{for(const a of S.res){const m=a.p.map(p=>score(p,partText(a.b)))
 const write=(kind,id,val)=>{try{const o=LS.get(kind,{});if(val)o[id]=val;else delete o[id];LS.set(kind,o);return true}catch{note("That could not be saved. This browser's storage may be full or blocked.");return false}};
 const num=v=>Number(v)||0;
 const load=()=>{tries=Object.values(LS.get("attempts",{})).map(t=>({...t,pct:num(t.pct),at:num(t.at),qs:t.qs.map(q=>({...q,st:q.st.map(v=>Math.min(2,Math.max(0,num(v))))}))})).sort((a,b)=>b.at-a.at)};
-const saveTry=()=>{if(!S.res.length||S.res.some(a=>!a.st))return;const pk=p=>({x:p.x,c:p.c,r:p.r||""}),t={id:S.aid,sid:S.sid,name:cur().name,at:S.at??=Date.now(),pct:pct(S.res),el:Math.round(S.el),errs:S.errs,log:S.log,
+const saveTry=()=>{if(!S.res.length||S.res.some(a=>!a.st))return;const pk=p=>({x:p.x,c:p.c,r:p.r||""}),t={id:S.aid,cat:cur().cat,grp:cur().grp,sid:S.sid,name:cur().name,at:S.at??=Date.now(),pct:pct(S.res),el:Math.round(S.el),errs:S.errs,log:S.log,
  qs:S.res.map(a=>({q:a.q,k:a.k,w:a.w,p:a.p.map(pk),st:a.st,ev:a.ev||[],fb:a.fb||"",text:a.text})),missed:S.blk.filter((_,i)=>!S.done.includes(i)).map(b=>({q:b.q,k:b.k,w:b.w,p:b.p.map(pk)}))};
  tries=[t,...tries.filter(x=>x.id!==t.id)];unsaved=!write("attempts",t.id,t)};
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const inViva=()=>{if(S.view!=="viva"&&S.view!=="verdict")return false;note("Press End viva and mark first.");return true};
 const A={
-home(){if(inViva())return;hush();S.open=null;S.view="home";draw(true)},progress(){if(inViva())return;hush();S.open=null;S.view="progress";draw(true)},
-pick(v){S.sid=v;draw(true)},random(){const o=stations().filter(s=>s.id!==S.sid);S.sid=o[Math.floor(Math.random()*o.length)].id;draw(true)},voice(){SET.voice=S.voice=!S.voice;keep();draw()},auto(){SET.auto=!SET.auto;keep();draw()},
+cat(v){S.cat=v;S.g="";S.open=null;S.view="list";draw(true)},back(){if(inViva())return;hush();S.cat=cur().cat;S.g=cur().grp;S.open=null;S.view="list";draw(true)},ptab(v){S.pc=v;draw()},grp(v){S.g=S.g===v?"":v;draw();$(`[data-a=grp][data-v=${v}]`)?.focus({preventScroll:true});$(".sub")?.scrollIntoView({block:"nearest"})},
+start(){S.view="home";draw(true)},
+home(){if(inViva())return;hush();S.open=null;S.view="home";draw(true)},progress(){if(inViva())return;hush();if(S.view!=="report"&&S.view!=="welcome")S.pc=["list","station"].includes(S.view)?S.cat:S.pc;S.open=null;S.view="progress";draw(true)},
+pick(v){S.sid=v;S.view="station";draw(true)},random(){const o=stations().filter(s=>s.cat===S.cat&&s.id!==S.sid);if(o.length)S.sid=o[Math.floor(Math.random()*o.length)].id;S.view="station";draw(true)},voice(){SET.voice=S.voice=!S.voice;keep();draw()},auto(){SET.auto=!SET.auto;keep();draw()},
 backup(){const b=new Blob([JSON.stringify({app:"viva",attempts:LS.get("attempts",{}),templates:LS.get("templates",{})})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);const d=new Date();a.download=`viva-backup-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},restore(){$("#file").click()},
-begin(){const s=cur(),B=parse(s.body);if(!B.length)return note("This station has no questions yet.");run++;awake(true);const at=w=>shuf(B.map((b,i)=>[b,i]).filter(([b])=>b.k==="COMP"&&(b.w==="after")===w).map(x=>x[1])),d=at(false),f=at(true),o=[];while(d.length||f.length){if(d.length)o.push(d.shift());if(f.length)o.push(f.shift())}
- Object.assign(S,{blk:B,order:o,log:[],done:[],res:[],errs:[],el:0,bt:0,resume:false,open:null,at:null,aid:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)});unsaved=false;busy=thinking=false;lastT=Date.now();ask(left("Q")[0]??left("OP")[0]??0,s.sc)},
+begin(){const s=cur(),B=parse(s.body);if(!B.length)return note("This station has no questions yet.");if(s.cat!=="operative")B.forEach(b=>{if(b.k==="Q")b.k="ASK"});run++;awake(true);const at=w=>shuf(B.map((b,i)=>[b,i]).filter(([b])=>b.k==="COMP"&&(b.w==="after")===w).map(x=>x[1])),d=at(false),f=at(true),o=[];while(d.length||f.length){if(d.length)o.push(d.shift());if(f.length)o.push(f.shift())}
+ Object.assign(S,{blk:B,order:o,log:[],done:[],res:[],errs:[],el:0,bt:0,resume:false,open:null,at:null,aid:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)});unsaved=false;busy=thinking=false;lastT=Date.now();ask(left("Q")[0]??left("ASK")[0]??left("OP")[0]??0,s.sc)},
 say(){if(listening)return note("Finish speaking first to hear the question again.");if(tts)tts.speak(S.line,{language:"en"}).catch(()=>{})},
 mic(){if(!dict||busy)return;if(listening)return answered();sayN++;startMic()},
 done:answered,cont(){sayN++;hush();advance()},
@@ -590,13 +981,14 @@ document.addEventListener("input",e=>{if(e.target.id==="ans"){S.txt=e.target.val
 document.addEventListener("change",async e=>{if(e.target.id==="acc"){SET.acc=e.target.value;keep()}
  if(e.target.id==="file"&&e.target.files[0]){try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=="viva"||!Object.values(o.attempts).every(t=>t.id&&t.name&&Array.isArray(t.qs)&&t.qs.every(q=>Array.isArray(q.st)&&Array.isArray(q.p)))||!Object.values(o.templates||{}).every(t=>t.id&&typeof t.body==="string"))throw 0;for(const k of["attempts","templates"])LS.set(k,{...LS.get(k,{}),...o[k]});load();draw();note("Backup restored.")}catch{note("That file is not a backup from this app.")}}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(S.view==="viva"||S.view==="verdict"))awake(true)});
+addEventListener("popstate",e=>{if(S.view==="viva"||S.view==="verdict"){history.pushState({v:S.view},"");return inViva()}hush();const v=e.state?.v;S.open=null;S.view=was=["welcome","home","list","station","progress"].includes(v)?v:"home";draw(true)});
 dict=Speech;tts=Voice;load();
 if(dict){dict.onPartial(({text})=>{const p=$("#part");if(p)p.textContent=text});
  dict.onFinal(({text})=>{const p=$("#part"),t=$("#ans");if(p)p.textContent="";if(!t||S.view!=="viva")return;S.txt=t.value=(t.value.trimEnd()+" "+text).trimStart();t.scrollTop=t.scrollHeight;if(!busy)setTimeout(check,0)});
  dict.onState(({state})=>{listening=state==="listening";micUI()});dict.onError(micFail)}
 draw();
 /* the owner's stations.json replaces the built-in stations for everyone */
-fetch("stations.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(o=>{const L=o?.stations;if(!Array.isArray(L)||!L.length||!L.every(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&typeof x.body==="string"&&parse(x.body).length))return;LIST=L.map(x=>({id:x.id,name:x.name,sc:String(x.sc||""),body:x.body}));if(!LIST.some(x=>x.id===S.sid))S.sid=LIST[0].id;if(S.view==="home")draw()}).catch(()=>{});
+fetch("stations.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(o=>{const L=o?.stations;if(!Array.isArray(L)||!L.length||!L.every(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&typeof x.body==="string"&&parse(x.body).length))return;LIST=L.map(x=>({id:x.id,name:x.name,sc:String(x.sc||""),body:x.body,cat:x.cat,grp:(o.v||1)<2&&x.id==="trauma"&&x.grp==="others"?"trauma":x.grp})).map(place);if((o.v||1)<2)LIST.push(...base.filter(b=>V2.includes(b.id)&&!LIST.some(x=>x.id===b.id)).map(place));if(!LIST.some(x=>x.id===S.sid))S.sid=LIST[0].id;if(["home","list","station"].includes(S.view))draw()}).catch(()=>{});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script></body></html>
