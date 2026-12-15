@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operative viva trainer</title>
+<meta name="theme-color" content="#0a4650">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a1d);--ink:light-dark(#12262a,#e8f1f1);--soft:light-dark(#4b6165,#a3b8ba);--line:light-dark(#cfdcdd,#27444a);--field:light-dark(#fff,#0f2327);--drape:light-dark(#0d5560,#0a3f48);--drape2:#0a4650;--hot:light-dark(#b8430f,#ff9a63);--ok:light-dark(#0d6b5c,#6fd3bf);--mid:light-dark(#8a5a00,#f0c062)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:800;text-wrap:balance}h2{font-size:24px;line-height:1.2}h3{font-size:17px}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1120px)/2))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--field);font-weight:500;cursor:pointer}
+button.go{background:#f07a3c;border-color:#f07a3c;color:#1d0e05;font-weight:700}button.txt{border:0;background:none;text-decoration:underline;padding-inline:4px}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #f07a3c;outline-offset:2px}
+textarea,input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}label{font-weight:700;display:block;margin:16px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}.hot{color:var(--hot)}small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 1120px)/2));background:var(--drape2);color:#fff}
+header b{margin-right:auto}header button{background:none;border-color:transparent;color:#fff;padding-inline:10px}header button[aria-current=page]{border-color:#ffffff80}</style>
+<header><b>Operative viva trainer</b><button data-a="home" id="nhome">Stations</button><button data-a="progress" id="nprog">Progress</button></header>
+<style>
+.drape{background:var(--drape);color:#fff}.drape .soft{color:#c3dfe1}.drape button:not(.go,.mic){background:transparent;color:#fff;border-color:#ffffff70}
+.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stage>div:first-child>*+*{margin-top:16px}
+.hole{justify-self:center;text-align:center;width:100%;max-width:300px}
+.mic{width:min(100%,230px);aspect-ratio:1;border-radius:50%;border:12px solid #ffffff30;background:#fbe9dd;background-clip:padding-box;color:#5a2408;padding:0;display:grid;place-content:center;justify-items:center;margin:0 auto 10px;font-weight:700;gap:6px;transition:border-color .2s}
+.mic svg{width:64px;height:64px}.mic.on{background-color:#f07a3c;color:#1d0e05;border-color:#ffd2b5;animation:p 1.6s infinite}@keyframes p{50%{border-color:#ffffff30}}
+.acc{font-weight:500;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0}.acc select{width:auto;min-height:44px;color:var(--ink)}
+.halt{background:light-dark(#8f330c,#7a2b0a)}.halt .soft{color:#ffe0cf}.ask{font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:700}.say{margin:10px 0;max-width:75ch}
+.clock{font-size:40px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.clock.over{color:#ffc09a}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.st:last-child{border-bottom:1px solid var(--line)}
+.pick{all:unset;cursor:pointer;display:block;width:100%}.pick:focus-visible{outline:3px solid #f07a3c}.pick h3{font-size:19px}
+.sel .pick h3{color:var(--hot)}
+.pt{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.pt button{min-height:44px;padding:4px 8px;align-self:start;font-size:15px;font-weight:700}.s2{color:var(--ok)}.s1{color:var(--mid)}.s0{color:var(--hot)}
+.ev{color:var(--soft);font-size:15px}.crit{font-size:14px;font-weight:700;color:var(--hot)}
+.big{font-size:56px;line-height:1;font-weight:800}.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#f07a3c}
+.gap>*+*{margin-top:16px}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
+#tpl{min-height:420px;font:15px/1.5 ui-monospace,Menlo,monospace}#ans{min-height:150px;line-height:1.6}
+#note{position:fixed;inset:auto 16px 16px;margin:auto;max-width:520px;background:#12262a;color:#fff;padding:12px 16px;border-radius:8px;border:1px solid #ffffff50}
+@media(max-width:620px){.stage{grid-template-columns:minmax(0,1fr)}.mic{width:170px}.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="app"><section class="band drape"><h1>Laparoscopic cholecystectomy</h1><p class="soft">Loading stations</p></section></main>
+<div id="note" role="status" hidden></div>
+<script>
+{
+const RAW=[
+["chole","Laparoscopic cholecystectomy","A 45-year-old woman has recurrent biliary colic. Ultrasound shows gallstones and a 4 mm common bile duct. Her liver function is normal.",`
+Q: How do you prepare and consent this patient for surgery? | 75
+- Checks that her symptoms are typical, since atypical pain may persist after surgery {typical/biliary colic/symptom} [K257]
+- Reviews liver function tests and imaging for duct stones or variant anatomy {liver function/lft/blood test + ultrasound/imaging/mrcp/scan/stone} [K257, K258]
+! Consents for bile duct injury and bile leak {bile duct injur/duct injur/bile leak/injury to the bile/injury to the common/cbd injur/biliary injur} [K258]
+! Warns of possible conversion to open surgery {conver/open surgery/open procedure} [K258]
+- Consents for bleeding, infection, and bowel or vessel injury {bleed/haemorrhage + infect + bowel/vessel/visceral} [K258]
+- Group and save, and VTE prophylaxis {group and save/gsh/cross match/crossmatch/blood group + vte/dvt/thrombo/heparin/stocking/clexane} [K258]
+OP: Take me through your laparoscopic cholecystectomy, from positioning to closure.
+- Supine on a radiolucent table, so a cholangiogram is possible {supine + radiolucent/cholangiogram/x ray/c arm} [K258]
+! Safe first entry, such as open cut-down, with pressure around 12 mmHg {open/hasson/cut down/cutdown/veress/umbilic + 12/twelve/pressure/pneumoperitoneum/insufflat} [K258]
+- Inspects the whole abdomen on entry {inspect/diagnostic laparoscopy/explore/survey/look around} [K259]
+- Table head-up and tilted to the patient's left {head up/reverse trendelenburg/reverse + left/right side up/tilt} [K259]
+! Places the other ports under direct vision {port/trocar + vision/direct} [K259]
+- Retracts the fundus cranially and applies traction to Hartmann's pouch {fundus + hartmann/infundibulum/traction/neck} [K259]
+- Opens the peritoneum around the base of the gallbladder on both sides {periton + open/divid/incis/dissect/medial/lateral/both} [K259]
+- Takes the gallbladder off in the cystic plate, avoiding the middle hepatic vein {liver bed/cystic plate/gallbladder bed/gall bladder bed/off the liver/from the liver + plane/middle hepatic/plate/diathermy/hook} [K260]
+- Checks for bleeding and bile leak before the last attachment is divided {haemosta/bleed + leak/bile} [K260]
+- Retrieves in a bag, removes ports under vision and closes the larger fascial defects {bag/retriev/extract + clos} [K260]
+STOP: calot, callow, calo, triangle, hartmann > Stop there. The triangle is densely inflamed and you cannot identify the cystic duct. What do you do now? | 75
+! Does not clip or divide anything that is not identified {~ + clip/divid/cut/ligat} [K262]
+- Uses a cholangiogram to define the anatomy, or converts {cholangio/conver/open/icg} [K262]
+! Performs a subtotal cholecystectomy if the duct cannot be shown safely {subtotal/partial cholecystectomy} [K263, F330]
+- Recognises that open surgery may be no easier {open + easier/easy/difficult/harder} [K263]
+- Warns that fundus-first dissection can injure the duct when the triangle is obliterated {fundus + injur/danger/risk/hilar/right hepatic/portal} [K263, F328]
+- Considers cholecystostomy, or abandoning with interval surgery in 6 to 8 weeks {cholecystostomy/abandon/interval/six/6 to 8/drain the gallbladder} [K263]
+- Asks for specialist HPB help {hpb/hepatobiliary/specialist/senior/consultant/help} [K263]
+STOP: clip, divide the cystic, cystic duct, critical view, cut the duct > Stop there. You are about to clip and divide. What exactly must you see first, and why? | 75
+! Triangle cleared, with the cystic duct and artery positively identified {cystic duct + artery + clear/identif/triangle/calot/callow} [K262]
+! Lower third of the gallbladder separated from the liver bed {lower third/one third/bottom third/1 3/cystic plate/liver bed/third of the gallbladder} [K259]
+! No other structure present in the triangle before clipping {two structure/only two/2 structure/no other/nothing else} [K262]
+- Starts at Hartmann's pouch and does not stray down towards the common bile duct {hartmann/infundibulum/close to the gallbladder/near the gallbladder/away from the common/stay on the gallbladder} [K262]
+- Explains that a bile duct stuck to Hartmann's pouch can mimic the cystic duct {common bile duct/cbd/bile duct + mistak/mimic/look like/misidentif/tether/stuck/adher/confus} [K263]
+- Dissects the artery on the gallbladder to protect the right hepatic artery {right hepatic} [K262]
+COMP during: There is sudden brisk bleeding close to the porta hepatis. Talk me through it. | 75
+! Applies pressure and waits, with no blind clipping or diathermy {pressure/compress/gauze/swab/pack + ~/wait/blind/minutes} [K264, F330]
+- Tells the anaesthetist and arranges blood {anaesth + blood/inform/tell/transfus/cross match} [K264]
+- Identifies the vessel once pressure has slowed the bleeding {identif/find/visualis/source + vessel/bleed/pressure/source} [F330]
+! Converts to open if profuse bleeding continues {conver/open} [F330]
+- Uses a Pringle manoeuvre if needed {pringle/free edge/lesser omentum} [K264, F330]
+- Repairs rather than ligates the right hepatic artery, with HPB or vascular help {repair/sutur + right hepatic/hepatic artery/vascular/hpb} [K264, F330]
+COMP during: You notice that you have divided the common bile duct. What now? | 75
+! Does not make a hurried repair that worsens the injury {~ + repair/hurr/rush/worse/panic} [F331]
+! Calls a colleague who was not involved, ideally an HPB surgeon {hpb/hepatobiliary/colleague/senior/consultant/specialist/help} [F331]
+! Drains the subhepatic space and refers to a specialist unit {drain + refer/transfer/specialist/hpb/centre/center/tertiary} [F331]
+- Reserves primary repair over a T-tube for a minor partial injury {t tube/tee tube/primary repair} [F331]
+- Names Roux-en-Y hepaticojejunostomy as the main reconstruction {hepaticojejunostomy/hepatico/roux} [F331]
+- Wants full cholangiography, assessment of vascular injury and sepsis control first {cholangio/mrcp + vascular/artery/ct/sepsis/angiogra} [K270]
+COMP after: On day two she has upper abdominal pain, tachycardia and low blood pressure. What is your concern and plan? | 75
+! Suspects a bile leak until excluded {leak/biloma/biliary peritonitis/bile duct injury} [F332]
+! Resuscitates and controls sepsis {resusc/fluid/abc/airway + antibiotic/sepsis} [F332]
+- Ultrasound or CT, with aspiration of any collection {ultrasound/ct/scan} [F332]
+- Drains the bile, radiologically if it is localised {drain/percutaneous/pigtail/radiolog} [F332]
+! Reoperates for generalised biliary peritonitis {generalised/peritonitis/unstable + laparotomy/laparoscopy/theatre/reoperat/operat/washout/lavage} [F332]
+- Defines the injury by MRCP, ERCP or PTC {mrcp/ercp/ptc} [F332]
+- Biliary stent at ERCP for a simple cystic duct leak {stent/sphincterotomy} [F332]
+COMP after: Two weeks later she is jaundiced, and imaging shows a retained duct stone. How do you manage it? | 60
+! ERCP and stone extraction {ercp + sphincterotomy/extract/remov/balloon/basket/stone} [F331]
+- Knows that some small stones pass on their own {pass + spontaneous/small/own} [F331]
+- Knows that ERCP may fail for high or impacted stones, needing reoperation {fail/impacted/unsuccessful/high + reoperat/explor/surgery/operat} [F331]
+- Asks about previous gastric surgery, which may prevent ERCP {gastrectomy/gastric surgery/bypass/previous surgery/roux/billroth} [K264]
+`],
+["hernia","Open inguinal hernia mesh repair","A 55-year-old man has a symptomatic, reducible right inguinal hernia. He is otherwise well and has chosen open surgery.",`
+Q: How do you assess, counsel and consent him? | 75
+- Examines standing and supine, including the scrotum and other hernial orifices {stand/supine/lying + scrot/testis/testic/other side/contralateral/femoral/orifice} [K68]
+- Laparoscopic repair offers faster recovery and less chronic pain, but needs general anaesthesia {laparoscop + recover/less pain/chronic pain/general an} [F461]
+- Laparoscopic repair is favoured for bilateral and recurrent hernias {laparoscop + bilateral/recurrent} [F461]
+! Consents for persistent groin pain and recurrence {chronic pain/groin pain/persistent pain/chronic groin + recur} [K68]
+- Consents for haematoma, wound infection and mesh infection {haematoma/seroma/bleed + infect} [K68]
+- Consents for ischaemic orchitis {orchitis/testic/testis/atrophy} [K68]
+! Confirms and marks the side {mark/side/site} [K68]
+OP: Take me through your Lichtenstein repair, from incision to closure.
+- Incision above the pubic tubercle towards the anterior superior iliac spine, controlling crossing veins {incision + tubercle/inguinal ligament/skin crease/iliac spine} [K68]
+- Opens external oblique along its fibres through the external ring {external oblique + fibre/fiber/ring/line} [K68]
+! Identifies and preserves the ilioinguinal nerve {ilioinguinal/ilio inguinal/ileoinguinal/nerve} [K68]
+- Mobilises and encircles the cord at the pubic tubercle {cord + sling/tape/mobil/encircl/ring/loop/hook} [K68]
+! Looks for an indirect sac even when a direct hernia is obvious {indirect/sac + look/identif/search/direct/check/find} [K68]
+- Dissects close to the sac up to the internal ring, then ligates or inverts it {sac + ligat/transfix/invert/reduc/deep ring/internal ring} [K69]
+! Covers the posterior wall with mesh, without tension {mesh + tension/posterior wall} [K70]
+- Continuous lower suture from the pubic tubercle along the inguinal ligament, past the internal ring {sutur/prolene/fix/secure/stitch + inguinal ligament/tubercle} [K71]
+- Crosses the mesh tails around the cord {tail/slit/fish/keyhole/around the cord} [K71]
+- Interrupted medial and upper sutures, avoiding the nerves {interrupted/upper/medial/internal oblique/conjoint + nerve/sutur/stitch/iliohypogastric} [K71]
+- Closes external oblique over the cord to re-form the ring {clos + external oblique/aponeurosis} [K71]
+STOP: the sac, indirect, herniotomy, hernial sac > Stop there. The sac will not empty, and its back wall feels thick. What are you worried about, and what do you do? | 75
+! Recognises a sliding hernia, with colon, caecum or bladder forming part of the wall {sliding/slide/slid} [K69]
+! Does not open, ligate or excise the sac blindly {~ + open/ligat/excis/transfix/cut/force} [K69]
+- If already opened, closes the sac completely {clos/purse + sac/periton} [K69]
+! Checks that the organ and its blood supply are not damaged {blood supply/viab/damage/injur/perfus/vascular} [K69]
+- Frees the sac and viscus from the cord and returns them to the abdomen {return/reduc/push/replac + abdom/periton/cavity/back} [K70]
+- Repairs a bladder injury and leaves a catheter {bladder + catheter/repair/foley} [K69]
+STOP: mesh, prolene, polypropylene > Stop there. Before you fix that mesh, tell me what makes the repair sound and what your needle could injure. | 75
+! Good medial overlap, because this is a common site of recurrence {medial/tubercle/rectus + overlap/cover/2 cm/recur/beyond} [K71]
+! Takes only the ligament in front of the femoral vessels {femoral + vessel/vein/artery/superficial/only} [K71]
+- Keeps the upper sutures away from the nerves {nerve/iliohypogastric/ilioinguinal} [K71]
+- Uneven bites, so the ligament does not split {uneven/irregular/different level/staggered/split/different depth} [K71]
+- Opening around the cord is snug but not tight {snug/not too tight/not tight/tight/finger} [K71]
+- Mesh lies flat in an adequate pocket under external oblique {flat/pocket/wrinkle/fold} [K70]
+COMP during: Suppose this were an emergency. You open the sac and find a dusky loop of small bowel. What do you do? | 75
+! Does not let the bowel slip back into the abdomen {slip/hold/grasp/control the/not reduce/drop/secure the} [K72]
+! Releases the constriction at the neck of the sac {releas/divid/open/dilat/reliev/widen + neck/constrict/ring} [K73, F412]
+! Judges viability by sheen, colour, peristalsis and mesenteric pulsation {colour/pink/sheen/shin/black + peristal/pulsat/mesenter} [K73]
+- Covers with warm moist packs for about five minutes, then looks again {warm + pack/towel/swab/gauze/minutes/saline} [K73]
+- Inspects the constriction rings carefully {ring/edge/neck + inspect/check/look/examin} [K73]
+- Resects non-viable bowel, with a separate abdominal incision if access is poor {resect + laparotomy/incision/midline/anastomos/viable/gangren/necro/ischaem} [F412]
+- Avoids mesh if bowel content has spilled {mesh + ~/contaminat/tissue repair/shouldice/darn} [K73]
+COMP during: In that emergency case, the sac contains only blood-stained fluid and no bowel. What does that mean? | 60
+! Strangulated bowel may have slipped back, so it must be found and inspected {slip/reduced/gone back/returned/inside the abdomen + bowel/strangulat/ischaem/inspect/find/viab} [F412]
+- Tries to retrieve the loop through the neck of the sac {neck/through the sac/through the ring/retriev/deliver/pull} [F412]
+- Makes a small laparotomy if it cannot be retrieved {laparotomy/laparoscopy/midline} [F412]
+! Resects the bowel if it is not viable {resect} [F412]
+COMP after: Two days later he has a painful, swollen testis. What has happened, and how could you have prevented it? | 60
+! Ischaemic orchitis {orchitis/testicular ischaem/pampiniform/venous congest} [K71]
+- Considers haematoma and scrotal bruising {haematoma/bruis/torsion} [K71]
+- Extensive dissection of a large distal sac raises the risk {distal sac/scrotal part/dissect/large sac} [K69]
+- Dividing the sac in the canal and leaving the distal part open lowers the risk {leav/divid/transect + distal/open/situ/behind} [K69]
+! Warns him that testicular atrophy may follow {atroph/orchidectomy/loss of/lose the test} [K71]
+COMP after: Two weeks later there is persistent pus from the wound. What is your concern? | 60
+! Mesh infection {mesh + infect} [K71, F464]
+! Considers removing the mesh if it persists {mesh + remov/explant/take out/excis} [K71, F464]
+- Distinguishes common mild redness from frank pus {redness/erythema/cellulitis/superficial/mild + pus/purulent/deep/discharge} [K71]
+- Knows that haematoma raises the risk {haematoma/seroma} [K71]
+`],
+["hemi","Right hemicolectomy","A 68-year-old man has a biopsy-proven caecal adenocarcinoma with no metastases on CT. He is listed for right hemicolectomy.",`
+Q: How do you prepare him for surgery? | 75
+! Colonoscopy and imaging complete, to locate and stage the tumour {colonoscop + ct/stag/scan/imaging} [K218]
+- CT colonography or similar if colonoscopy was incomplete {ct colonogra/colonograph/incomplete/synchronous/barium/virtual} [K218]
+- Tattoo placed if surgery is laparoscopic {tattoo/tatoo} [F393, K218]
+! Prophylactic antibiotics at induction {antibiotic} [K217]
+- No need for routine bowel preparation on the right side {bowel prep/mechanical} [K217]
+- Enhanced recovery measures {enhanced recovery/eras/carbohydrate/early feed/early mobil} [K217]
+- Checklist, including consent, cross-matched blood and possible stoma marking {checklist/consent + blood/cross match/stoma/mark} [K218]
+OP: Take me through your right hemicolectomy, from incision to closure.
+- Explores for spread and other pathology before starting {explor/inspect/assess/look + liver/metasta/spread/periton/abdom} [F393]
+- Handles the tumour as little as possible {handl/no touch/touch/manipulat} [K219]
+! Mobilises along the white line in the avascular plane behind the colon {white line/toldt/told/avascular/lateral periton/paracolic + mobil/dissect/divid/incis} [F393, K219]
+- Frees the hepatic flexure and the terminal ileum {hepatic flexure + ileum/mobil/take down/free} [K219]
+! Divides the ileocolic vessels close to their origin {ileocolic + origin/high/ligat/root/superior mesenteric} [F394, K219]
+- Divides the right colic if present, and the right branch of the middle colic {right colic/middle colic} [K219]
+- Resects from terminal ileum to transverse colon {ileum + transverse} [K219]
+- Takes the right half of the greater omentum {oment} [K219]
+! Well-perfused, tension-free ileocolic anastomosis, stapled or sewn {anastomos + blood/perfus/tension/vascular} [K218, K220]
+- Closes the mesenteric edges {mesenter + clos} [K219]
+- Checks the raw surfaces for bleeding, then lavage {haemosta/bleed/lavage/wash/irrigat} [K220]
+STOP: mobilis, mobiliz, white line, toldt, told, paracolic, lateral > Stop there. What lies behind the right colon as you lift it, and how do you protect it? | 75
+! Right ureter identified and protected {ureter} [F393, K219]
+! Second part of the duodenum identified and protected {duoden} [F393, K219]
+- Gonadal vessels {gonadal/testicular vessel/ovarian} [F393, K219]
+- Head of pancreas and its delicate vessels {pancrea} [F393]
+- Controls bleeding there with a swab and pressure, then a fine suture, not clamps or diathermy {pressure/swab/adrenaline/gauze/pack + sutur/stitch/diathermy/clamp/minutes} [F393, F394]
+- Stays in the plane between the mesocolon and posterior abdominal wall {plane/mesocol/toldt/gerota/avascular} [K219]
+STOP: ileocolic, pedicle, ligate, vessels, vascular > Stop there. You are about to divide the ileocolic pedicle. What can go wrong, and how do you avoid it? | 75
+! Injury to the superior mesenteric vessels if the pedicle is tented up {superior mesenteric/smv/sma + injur/damage/bleed/tent/avoid/tear} [K219]
+! Keeps the line of division lateral to the main superior mesenteric trunks {lateral/right side/distal + superior mesenteric/smv/trunk/main} [F394]
+- Superior mesenteric vein lies on the right side of the artery {vein + right} [F394]
+- Finds the ileocolic vessels near the third part of the duodenum {third part/d3/duoden} [K220]
+- High ligation gives the lymph node clearance {high/origin/lymph/node} [F393]
+- Avoids excessive traction, which can tear the right colic vein {traction/tear/pull/avuls} [K221]
+COMP during: The tumour is stuck to the lateral abdominal wall. What do you do? | 60
+! Does not dissect the tumour off {~ + dissect/peel/strip/separat/take it off} [K219]
+! Excises a disc of peritoneum and muscle en bloc {en bloc/on block/enbloc/disc/cuff + wall/muscle/periton/resect} [K219, F394]
+- Takes adherent small bowel with the specimen {small bowel/loop/adherent organ} [F394]
+- Sacrifices ureter or a disc of duodenum only if all tumour can be cleared {ureter/duoden} [F394]
+- Ileocolic bypass if it cannot be removed {bypass/palliat} [F394]
+COMP during: As you prepare to join the bowel, one end looks dusky. How do you decide on an anastomosis? | 60
+! Does not join poorly perfused bowel: both ends must be pink {pink/healthy/viable/well perfused/blood supply/perfusion/resect back/resect further} [K218]
+- Looks for mesenteric pulsation or pulsatile flow at the cut marginal artery {pulsat/bleeding edge/marginal/cut edge/pulse} [K218]
+! No tension on the join {tension} [K220]
+- Deals with size mismatch by an antimesenteric slit or side-to-side stapling {cheatle/slit/side to side/size/mismatch/stapl} [K218]
+- Brings the ends out if a join is unsafe {stoma/ileostomy/exterior/bring out/ends out/brings the ends} [K48]
+COMP after: On day five he has fever, tachycardia and abdominal pain. What do you think, and what do you do? | 75
+! Suspects an anastomotic leak {leak/dehiscence} [K192]
+! Resuscitates with IV fluids and antibiotics {resusc/fluid/abc + antibiotic} [F430]
+- CT or ultrasound to find a collection {ct/ultrasound/scan} [K192]
+- Drains a contained leak and continues conservative care {drain/percutaneous/conservative} [F430, K192]
+! Returns to theatre and clears contamination if there is generalised peritonitis {peritonitis/unstable/generalised + theatre/laparotomy/relaparotomy/operat/washout/lavage} [F430]
+! Brings out an ileostomy, with the distal end closed or as a mucous fistula {ileostomy/stoma/mucous fistula/mucus fistula/exterior} [F430]
+- Knows that simple repair of the defect seldom works {repair/oversew + ~/fail/friab/seldom/rarely} [F430]
+COMP after: On day eight there is salmon-pink fluid soaking the wound dressing. What is happening? | 60
+! Impending burst abdomen {burst/dehiscence/eviscerat/wound breakdown} [K47]
+- Reassurance, analgesia and fluid resuscitation {reassur/analges/resusc/fluid} [K47]
+! Covers exposed bowel with a sterile dressing or saline bag and goes to theatre {cover/sterile/saline/dressing/bogota/gauze + theatre/operat/surgery} [K47]
+- Broad-spectrum antibiotics {antibiotic} [K47]
+- Washes out and looks for an anastomotic leak {wash/lavage/leak/inspect} [K47]
+- Interrupted non-absorbable closure, or temporary closure if it will not close {interrupted/nylon/tension suture/retention/temporary/vac/laparostomy/prolene} [K47]
+- Names risk factors such as malnutrition, anaemia and emergency surgery {malnutrition/malnourish/albumin/anaemia/diabet/obes/emergency/smok/steroid} [K47]
+`],
+["ulcer","Perforated duodenal ulcer","A 60-year-old man on long-term NSAIDs has generalised peritonitis. An erect chest X-ray shows free gas. Heart rate 120, blood pressure 90/60.",`
+Q: How do you manage him before theatre? | 75
+! Full resuscitation before the operation {resusc/fluid/abc/airway} [K156]
+! Broad-spectrum IV antibiotics {antibiotic} [K48]
+- Nasogastric tube to empty the stomach {nasogastric/ng/ryle} [K48]
+- Corrects fluid, electrolyte and acid-base disturbance {electrolyte/acid base/acidosis/fluid balance} [K48]
+- Bloods including amylase and a blood gas {amylase/lipase + blood gas/abg/gas/lactate} [K47]
+- CT only if stable enough for the scanner {ct/scan + stable} [K156]
+- Reserves non-operative care for selected stable patients, which he is not {conservative/non operative/nonoperative/selected} [F302, K156]
+OP: Take me through your laparotomy and repair.
+- Upper midline incision {midline/laparotomy} [K156]
+- Samples and aspirates free fluid {culture/sample/specimen/swab/suction/aspirat} [K156]
+! Retracts the liver and inspects the first part of duodenum and distal stomach {duoden/d1 + stomach/liver/pylor/antrum} [F300]
+- Two to four interrupted absorbable full-thickness sutures {interrupted/absorbable/vicryl/pds/full thickness/sutures/stitches} [K157, F301]
+- Bites about 1 cm from the ulcer edge {1 cm/one cm/one centimetre/away from the edge/healthy} [K157]
+! Avoids catching the opposite wall {opposite wall/posterior wall/back wall/other wall} [K157, F301]
+- Orientates the sutures to avoid narrowing the lumen {narrow/stenosis/transverse/longitudinal/long axis} [F301]
+! Lays a tongue of omentum over the hole and ties just tightly enough to hold it {oment + tie/patch/tongue/pedicle/tight/strangulat} [K157]
+- Clears fluid around the liver, lesser sac, right gutter and pelvis {lavage/wash/irrigat/peritoneal toilet/clear/gutter} [K157]
+- Leaves no routine drain if closure and toilet are secure {drain} [K157]
+STOP: inspect, examine the duodenum, look for, locate, identify the perforation, find the perforation > Stop there. The front of the duodenum and stomach look normal. Where is the perforation? | 75
+! Opens the lesser sac to see the posterior gastric wall {lesser sac/posterior wall/posterior stomach/gastrocolic/back of the stomach} [K156]
+- Looks along the lesser curve {lesser curve/lesser curvature} [K156]
+! Explores the whole abdomen, extending the incision if needed {whole abdomen/entire/extend/rest of the bowel/small bowel/run the bowel/all the bowel} [K156]
+- Checks the gallbladder and sigmoid colon in particular {gallbladder/gall bladder/sigmoid/colon/appendix} [K156]
+- Considers spontaneous oesophageal rupture {oesophag/boerhaave} [K156]
+! Calls for senior help if still in difficulty {senior/consultant/help/boss} [K156]
+- Bile-stained fluid points to an upper source {bile/bilious + upper/fluid/stomach/gastr/foregut} [F300]
+STOP: suture, omentum, omental, patch, stitch, graham > Stop there. The defect is large and your stitches are cutting through. What are your options? | 75
+! Does not force the edges together {~ + force/approximat/pull/tension/together/clos/appos} [F301]
+! Closes with an omental patch alone, the true Graham patch {graham/oment} [F301]
+! Calls for senior help {senior/consultant/help/upper gi} [K156]
+- Gastrectomy when the duodenal wall is destroyed {gastrectomy/billroth/antrectomy} [F301]
+- Tube drainage to create a controlled duodenal fistula {duodenostomy/controlled fistula/foley/tube} [F300, F301]
+- Chooses the simplest procedure that corrects the problem {simple/damage control/quick/save life/minimum} [K157]
+COMP during: Suppose the hole is in the stomach, and its edge looks abnormal. What changes? | 60
+! Excises the ulcer or takes a biopsy from its edge {biops/excis/histolog} [K156, F301]
+- Closes it and reinforces with omentum {clos/sutur/repair + oment/patch} [F301]
+- Gastrectomy if it cannot be closed {gastrectomy/resect/wedge} [K156]
+- Waits for histology before planning a radical cancer operation {histolog/elective/later/stag + cancer/malignan/definitive/radical/oncolog} [K156]
+- Knows that gastric perforation carries a higher mortality than duodenal {mortality/worse} [K156]
+COMP during: You also find active bleeding from a posterior duodenal ulcer. How do you deal with it? | 75
+! Controls both the perforation and the bleeding {perforat/both + bleed/haemosta/control/haemorrhage} [K156]
+- Opens across the pylorus through the perforation {duodenotomy/pylor/open the duodenum/longitudinal} [K156]
+! Sutures the gastroduodenal artery above and below, and its transverse pancreatic branch {gastroduodenal/gda/under run/underrun + sutur/ligat/stitch/three/above/transverse pancreatic/underrun} [F302]
+- Avoids deep bites that could catch the bile or pancreatic duct {bile duct/common bile/cbd/pancreatic duct/deep} [F302]
+- Closes as a pyloroplasty {pyloroplasty/transverse/heineke/mikulicz} [K156, F302]
+- Distal gastrectomy with catheter drainage of the stump if tissue is too friable {gastrectomy/antrectomy/foley/stump} [K156]
+COMP after: On day six he has a swinging fever and is not settling. What are you thinking? | 60
+! Intra-abdominal abscess {abscess/collection} [F301]
+- Ultrasound or CT {ct/ultrasound/scan} [F301]
+! Image-guided percutaneous drainage {drain/percutaneous/pigtail} [F301]
+! Considers a persistent duodenal leak {leak/breakdown} [F301]
+- Water-soluble contrast study to confirm or exclude a leak {contrast/gastrografin/swallow/water soluble} [F301]
+COMP after: He recovers well. How do you stop this happening again? | 60
+! Eradicates Helicobacter pylori {pylori/helicobacter + eradicat/triple/treat/therapy/test} [F301]
+- Proton pump inhibitor with two antibiotics {ppi/proton/omeprazole/pantoprazole/esomeprazole + antibiotic/clarithromycin/amoxicillin/metronidazole/triple} [K157]
+- Reviews his NSAID use {nsaid/painkiller/anti inflammatory/nonsteroidal/non steroidal/ibuprofen} [K157]
+- Repeat endoscopy after medical treatment if the ulcer was gastric {endoscop/ogds/ogd/scope/gastroscop} [K157]
+- Explains that acid-reducing surgery is now seldom justified {vagotomy/acid reducing/antrectomy} [F300, F301]
+`],
+["thyroid","Total thyroidectomy","A 42-year-old woman has a 4.5 cm papillary thyroid carcinoma on cytology. She is listed for total thyroidectomy.",`
+Q: What do you need before theatre, and what do you consent for? | 75
+- Thyroid function and calcium, with vitamin D where deficiency is likely {thyroid function/tft/euthyroid/tsh + calcium/vitamin} [K341]
+- Cytology, ultrasound and neck node imaging, with MDT discussion {ultrasound/ct/cytology/fna/fnac/needle + mdt/multidisciplinary/node/stag} [K341, K342, F176]
+! Records vocal cord function before surgery {vocal cord/laryngoscop/cord} [K342]
+! Consents for recurrent laryngeal nerve injury and voice change {recurrent laryngeal/voice/hoarse/nerve injury/rln} [K342]
+! Consents for temporary and permanent hypocalcaemia {hypocalcaem/low calcium/calcium} [K342]
+- Consents for haematoma, infection and scar {haematoma/bleed/scar/infect/keloid} [K342]
+- Explains lifelong thyroid hormone replacement {thyroxine/lifelong/hormone/levothyroxine/replacement} [F176]
+OP: Take me through your total thyroidectomy, from positioning to closure.
+- Supine, neck extended but not over-extended, on a head ring with head-up tilt {supine + extend/extension/shoulder/sandbag/head ring/head up} [K344]
+- Skin crease incision about 2 to 3 cm above the sternum {collar/skin crease/incision/kocher + sternal/sternum/finger/cm/crease/notch} [F175]
+- Subplatysmal flaps up to the thyroid cartilage and down to the sternal notch {platysma/flap} [K344, F175]
+- Opens the midline raphe and retracts the strap muscles {strap/raphe/midline} [K344]
+- Ligates the middle thyroid vein close to the gland {middle thyroid vein/middle vein} [K344]
+! Ligates the superior pole vessels close to the gland {superior pole/upper pole/superior thyroid/superior vessel + close/ligat/capsul/individually} [K345]
+! Finds the recurrent laryngeal nerve before the deep dissection {recurrent/rln + identif/find/trace/look/see/visualis} [F176]
+! Keeps the parathyroids on their blood supply, dividing arterial branches on the capsule {parathyroid + preserv/blood/pedicle/capsul/protect} [K345, F176]
+- Divides Berry's ligament with the nerve in view {berry/berrys} [K345]
+- Repeats on the other side {other side/contralateral/opposite side/other lobe/both} [K346]
+- Checks haemostasis with a Valsalva manoeuvre {haemosta/valsalva/bleed} [K346]
+STOP: superior pole, upper pole, superior thyroid, superior vessels > Stop there. You are at the upper pole. Which nerve is at risk, and how do you avoid it? | 60
+! External laryngeal nerve {external laryngeal/superior laryngeal/external branch} [K345, F175]
+! Opens the plane between cricothyroid and the vessels, drawing the vessels laterally {cricothyroid/joll/avascular/plane + lateral/space/medial/between/retract} [K345]
+! Ties close to the gland, as a high tie endangers the nerve {close to the gland/on the gland/capsul/individually/near the gland/close to the thyroid/low} [K345, F176]
+- Nerve lies on or deep to the fascia of cricothyroid {cricothyroid/fascia + lie/deep/under/run/suppl/muscle} [K345]
+- Injury costs the high-pitched voice, which matters most to singers {pitch/sing/high note} [K342]
+STOP: recurrent, inferior thyroid, berry, parathyroid, tracheo > Stop there. Show me how you find the recurrent laryngeal nerve, and what variations you expect. | 75
+! Looks in the tracheo-oesophageal groove {tracheo/groove/trachea + oesophag/groove} [K345]
+- Runs vertically on the left and more obliquely on the right {vertical/oblique/left} [K345]
+- Usually deep to the inferior thyroid artery, but can lie in front or between branches {inferior thyroid/ita + deep/behind/front/between/posterior/anterior/cross/variable} [K345]
+- May be non-recurrent on the right {non recurrent/nonrecurrent/aberrant} [K345]
+- May divide before entering the larynx {bifid/branch/divid/bifurcat/split} [K345]
+! Traces it to the cricothyroid joint before dividing overlying tissue {trace/follow/cricothyroid joint/enter/entry/berry} [K345]
+! Does not sling or pull on the nerve {~ + traction/sling/pull/stretch/diathermy/retract} [K345]
+COMP during: One parathyroid has turned black and looks devascularised. What do you do? | 60
+! Removes it, minces it and re-implants it into sternomastoid or a strap muscle {autotransplant/auto transplant/reimplant/re implant/implant + sternomastoid/sternocleidomastoid/muscle/strap/mince/forearm} [K346]
+- Marks the site with a non-absorbable suture {mark/clip/non absorbable/prolene} [K346]
+- Confirms that the remaining glands are viable {remaining/other/others/rest + parathyroid/gland/viab/preserv} [K346]
+! Checks calcium that night and the next morning {calcium + night/morning/check/monitor/post/serum/pth} [K346]
+COMP during: At extubation she has immediate stridor. What has happened? | 60
+! Bilateral recurrent laryngeal nerve injury {bilateral + nerve/laryngeal/cord/rln/recurrent} [F178]
+! Re-intubates {reintubat/re intubat/intubat} [F178]
+- Laryngoscopy shows paralysed adducted cords {laryngoscop/scope + cord/adduct/paraly} [F178]
+- Tracheostomy is likely to follow {tracheostomy} [F178]
+- Considers tracheomalacia and haemorrhage {tracheomalacia/haematoma/oedema/haemorrhage/bleed} [F178]
+COMP after: Four hours later her neck is swelling and she is struggling to breathe. What do you do? | 75
+! Recognises a compressing haematoma as an airway emergency {haematoma/bleed + airway/emergency/obstruct/compress/life} [F178, K346]
+! Calls the anaesthetist and arranges return to theatre {anaesth + theatre/ot/operating/operation} [K346]
+! Opens the wound at the bedside if she is in extremis {open/remov/cut/releas + bedside/ward/immediate/wound/sutures/stitches/clips} [F178, K346]
+! Opens every layer, including the strap muscles {strap/all layer/every layer/platysma/all the layers/deep} [F178, K346]
+- Knows that removing skin clips alone will not decompress it {skin/clip + ~/alone/enough/inadequate} [K346]
+- Evacuates clot, then explores and closes in theatre {evacuat/clot + theatre/haemosta/explor/operating/ot} [F178]
+- Explains that laryngeal oedema contributes to obstruction {oedema/venous congestion} [K346]
+COMP after: The next morning she has tingling around her mouth. How do you manage this? | 60
+! Hypocalcaemia from parathyroid injury or removal {hypocalcaem/low calcium + parathyroid/injur/remov/devascular/ischaem} [F178]
+! Checks serum calcium {serum calcium/check calcium/check the calcium/calcium level/blood/pth} [F178, K346]
+! Gives calcium, with active vitamin D if needed {calcium gluconate/gives calcium/iv calcium/intravenous calcium/oral calcium/calcium carbonate/give calcium/replac/supplement} [F178]
+- Follows a calcium replacement protocol {protocol/regular/repeat/monitor/ecg/serial} [K346]
+- Explains that recovery is common but a few need lifelong treatment {temporary/transient/recover/permanent/lifelong} [F178, K342]
+`],
+["trauma","Trauma laparotomy and splenectomy","A 28-year-old motorcyclist has left upper quadrant injury. Heart rate 140, blood pressure 70/40, and FAST shows free fluid.",`
+Q: What are your priorities before the incision? | 75
+! Goes to theatre, reserving CT for stable patients {theatre/laparotomy/operat/ot + unstable/ct/straight/immediate} [K23]
+! Activates massive transfusion, with near-equal red cells and plasma {massive transfusion/mtp/one to one/1 to 1/1 1 1/blood product/plasma} [K23, K24]
+- Briefs the team on expected findings, plan and back-up plan {brief/team/plan/communicat/inform} [K24]
+- Two suckers and large packs ready {suction/sucker/pack} [K24]
+- Prevents hypothermia with warming and a warm theatre {warm/hypotherm/bair/blanket} [K24]
+- Calls senior help and alerts ICU early {senior/consultant/help/icu/intensive care} [K24]
+- Looks for a pneumothorax that could tension on ventilation {pneumothorax/chest tube/chest drain/chest x ray/haemothorax} [F248]
+OP: Take me through your trauma laparotomy and splenectomy.
+- Supine with arms out, prepared from clavicles to mid-thighs {supine/crucifix/cruciform/arms + prep/clean/clavicle/thigh/knee/neck/chest/nipple} [K24]
+- Long midline incision, xiphisternum to pubis if needed {midline + xiph/pubis/long/pubic} [K30]
+! Evacuates blood and packs every quadrant {pack/quadrant + evacuat/blood/clot/scoop/all/four/suction} [K24, K31]
+! Removes packs from the least likely bleeding site first {remov/unpack/take out + last/least/sequen/systematic/one by one/first/away} [K31]
+- Passes a hand over the spleen, divides lateral attachments and delivers it medially {spleen + medial/deliver/lateral/mobil/lienorenal/splenorenal/ligament/attachment} [K31, F354]
+- Compresses the hilar vessels while mobilising {compress/pinch/control/pressure/clamp + hilum/hilar/pedicle/vessel} [F249, F355]
+- Divides the short gastric vessels, protecting the greater curve {short gastric/gastrosplenic/greater curve/greater curvature} [K31, K318]
+! Separates and protects the tail of the pancreas {pancrea} [K31, F355]
+- Secures splenic artery and vein, ideally separately {artery + vein} [F355]
+- Inspects the splenic bed, with a drain only if there is doubt about haemostasis {splenic bed/bed/drain/haemosta} [K319]
+! Examines all other viscera, including the lesser sac {other organ/other injur/lesser sac/viscera/systematic/run the bowel/diaphragm/rest of the abdomen} [K30]
+STOP: pack, quadrant, packs > Stop there. The anaesthetist tells you he is cold, his pH is 7.1 and he is oozing everywhere. What does that change? | 75
+! Recognises hypothermia, acidosis and coagulopathy {triad/acidosis/acidotic/acidaemi + triad/coagulopath/hypotherm} [K23, F254]
+! Changes to damage control: stop bleeding and contamination only {damage control/abbreviated} [K23]
+- Keeps the first operation to about 60 to 90 minutes {60/90/hour/quick/short/minutes} [K23]
+- Staples or ties off leaking bowel without reconstruction {stapl/tie off/no anastomosis/not anastomos/clip and drop/contaminat} [F254]
+! Temporary abdominal closure {temporary/open abdomen/laparostomy/bogota/vac/leave the abdomen open} [K25, F254]
+- ICU to restore physiology {icu/intensive care/rewarm/resusc} [K23]
+- Planned return within about 6 to 48 hours {relook/re look/return/second look/24/48/come back/planned} [F254]
+STOP: hilum, hilar, splenic artery, clamp, pancrea, splenectomy, deliver the spleen > Stop there. The hilum is bleeding torrentially. Get control, and tell me what you might injure. | 75
+! Delivers the spleen and compresses the pedicle between finger and thumb {finger/thumb/compress/pinch/pressure + deliver/mobil/hilum/pedicle/spleen} [F249]
+! Avoids blind clamping, which can injure the tail of the pancreas {~ + blind/clamp} [F249]
+- Lets the anaesthetist catch up before going on {anaesth} [K25, K320]
+- Protects the splenic flexure of the colon {splenic flexure/colon} [F249]
+- Protects the greater curve of the stomach {stomach/greater curve/gastric} [K320]
+- Takes the artery before the vein, to prevent splenic engorgement {artery + first/before} [F355]
+COMP during: The spleen is out, but the bleeding you found does not explain how shocked he is. What next? | 60
+! Looks for the main source in another cavity {other cavit/another cavity/other source/elsewhere/another source/chest/thora} [K24]
+! Checks the chest: bulging diaphragm and chest drain output {chest/diaphragm/thora/haemothorax} [K24]
+- Considers pelvis and limbs {pelvi/limb/long bone/femur/extremit} [K23]
+- Explores a retroperitoneal haematoma that is expanding in an unstable patient {retroperiton} [K31]
+- Completes a systematic check of all viscera {systematic/lesser sac/viscera/all organs/mesenter/missed} [K30]
+COMP during: There is also a deep liver laceration pouring blood. How do you control it? | 60
+! Compresses and packs the liver {pack/compress/pressure/press} [K31, F249]
+! Pringle manoeuvre across the free edge of the lesser omentum {pringle/free edge/lesser omentum/porta} [K31, F249]
+- Limits clamp time to about 45 minutes to an hour {45/forty five/60/hour/30/minutes/intermittent} [K31, F249]
+- Continued bleeding suggests hepatic veins or vena cava, or an aberrant hepatic artery {hepatic vein/vena cava/ivc/retrohepatic/aberrant} [K31, F249]
+- Transfers to a liver unit once there is a window of stability {transfer/hpb/liver unit/specialist/refer/hepatobiliary} [F249]
+COMP after: On day six he has fever and a rising white count. What are you looking for? | 75
+! Subphrenic collection or abscess {subphrenic/subdiaphragm/abscess/collection} [K320]
+! CT scan {ct/scan} [K320]
+- Percutaneous drainage with antibiotics {drain/percutaneous/pigtail} [K320]
+- Missed pancreatic tail injury or fistula {pancrea} [K320]
+- Chest infection, atelectasis or effusion, the commonest problems {chest infection/pneumonia/atelectasis/effusion/lung} [K320]
+- Knows that white cells and platelets normally rise after splenectomy {reactive/normal/thrombocytosis/platelet} [K320]
+COMP after: He is ready to go home without a spleen. What does he need? | 75
+! Vaccines against pneumococcus, Haemophilus influenzae b and meningococcus {vaccin/immunis + pneumoc/haemophilus/meningoc/encapsulated} [F354]
+- Vaccines timed two weeks after emergency surgery {two week/2 week/14 day/fourteen/14} [F354]
+- Yearly influenza vaccine {influenza/flu/annual/yearly/every year} [K320]
+! Explains the risk of overwhelming infection {opsi/overwhelming/sepsis/infection} [K320]
+! Tells him to take antibiotics and seek help at the first sign of infection {fever/early/first sign/seek/standby + antibiotic/hospital/doctor/medical/help} [K320, F354]
+- Discusses long-term prophylactic antibiotics {prophyla/penicillin/long term antibiotic/lifelong antibiotic} [F354]
+- Information card or bracelet, and travel and malaria advice {card/bracelet/alert/travel/malaria} [K320, F354]
+- Watches the platelet count because of thrombosis {platelet/thrombo/aspirin/clot} [K320, F354]
+`]];
+/* Phone features: speech in, speech out, and storage on this device only */
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem("viva."+k))??d}catch{return d}},set(k,v){localStorage.setItem("viva."+k,JSON.stringify(v))}};
+const SET={acc:"en-GB",auto:true,voice:true,...LS.get("settings",{})},keep=()=>{try{LS.set("settings",SET)}catch{}};
+const Speech=(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ let want=false,rec=null,live="",quick=0,ended=null,p=()=>{},f=()=>{},s=()=>{},er=()=>{};
+ const commit=()=>{const t=live.trim();live="";if(t)f({text:t})};
+ const idle=r=>{want=false;s({state:"idle",reason:r})};
+ const open=(ok,no)=>{const r=rec=new SR();let t0=Date.now(),bad="";r.lang=SET.acc;r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
+  r.onstart=()=>{t0=Date.now();ok?.();ok=no=null};
+  r.onresult=e=>{if(r!==rec)return;live=e.results[e.results.length-1][0].transcript;p({text:live})};
+  r.onerror=e=>{if(e.error!=="no-speech"&&e.error!=="aborted")bad=e.error};
+  r.onend=()=>{if(r!==rec)return;rec=null;commit();if(ended){const d=ended;ended=null;d()}
+   quick=Date.now()-t0<400?quick+1:0;
+   if(bad||quick>4){const w=want;idle(bad||"stopped");const x={code:bad};if(no)no(x);else if(w)er(bad);return}
+   if(want)setTimeout(()=>{if(want&&!rec)try{open()}catch{idle("stopped")}},120)};
+  r.start()};
+ document.addEventListener("visibilitychange",()=>{if(document.hidden&&want){want=false;rec?.stop();s({state:"idle",reason:"hidden"})}});
+ return{onPartial(c){p=c},onFinal(c){f=c},onState(c){s=c},onError(c){er=c},
+  start(){if(want)return Promise.resolve();want=true;quick=0;live="";s({state:"listening"});return new Promise((ok,no)=>{const go=n=>{if(!want)return ok();if(rec&&n){setTimeout(()=>go(n-1),150);return}try{open(ok,no)}catch(e){idle("stopped");no(e)}};go(8)})},
+  async stop(){want=false;if(rec){const r=rec;await new Promise(d=>{const t=setTimeout(()=>{if(rec===r){rec=null;commit();try{r.abort()}catch{}}ended=null;d()},1800);ended=()=>{clearTimeout(t);d()};try{r.stop()}catch{}})}s({state:"idle",reason:"stopped"})}}})();
+const Voice=(()=>{const y=window.speechSynthesis;if(!y)return null;let cut=null;
+ return{stop(){const c=cut;cut=null;y.cancel();c?.()},
+  speak(text){this.stop();return new Promise((ok,no)=>{const parts=text.match(/[^.?!]+[.?!]*/g)||[text],v=y.getVoices().find(v=>v.lang.replace("_","-")===SET.acc)||y.getVoices().find(v=>/^en/i.test(v.lang));let i=0,t,dead=false;
+   const me=()=>{dead=true;clearTimeout(t);no({code:"stopped"})};cut=me;
+   const next=()=>{clearTimeout(t);if(dead)return;if(i>=parts.length){if(cut===me)cut=null;return ok()}const x=parts[i++].trim();if(!x)return next();const u=new SpeechSynthesisUtterance(x);u.lang=v?.lang||"en-GB";if(v)u.voice=v;let d=false;const fin=()=>{if(!d){d=true;next()}};u.onend=fin;u.onerror=fin;t=setTimeout(fin,3000+x.split(/\s+/).length*700);y.speak(u)};next()})}}})();
+let lock=null;const awake=async on=>{try{if(on){lock=await navigator.wakeLock?.request("screen")}else{await lock?.release();lock=null}}catch{}};
+
+/* key-word marking */
+const nm=s=>String(s).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").replace(/ae|oe/g,"e").replace(/z/g,"s").replace(/our\b/g,"or").trim();
+const NEG=["not","dont","never","avoid","without","stop","wont","wouldnt","no","instead"];
+const dist=(a,b)=>{let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let q=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,q+(a[i-1]!==b[j-1]));q=t}}return r[b.length]};
+/* index of the first word that matches a term: short terms need the exact word, long ones allow small mishearings */
+const findTerm=(W,term)=>{const t=nm(term).split(" ");for(let i=0;i+t.length<=W.length;i++){if(t.every((x,j)=>{const w=W[i+j];if(x.length<=3||j<t.length-1)return w===x;if(w.startsWith(x))return true;return t.length===1&&x.length>=7&&w.length>=x.length-1&&w[0]===x[0]&&dist(w.slice(0,x.length),x)<=(x.length>=10?2:1)}))return i}return -1};
+const SKIP=new Set("with that this from into they them their there which when where before after about such only used uses using should would could have been being your than then also each other more most over under while does make takes take gives give checks check".split(" "));
+const score=(p,text)=>{const W=nm(text).split(" ").filter(Boolean),raw=text.trim().split(/\s+/);if(!W.length)return[0,""];let at=-1,hit=0,n,real=0;
+ if(p.k){const G=p.k.split("+").map(g=>g.trim());n=G.length;for(const g of G){const neg=g.startsWith("~"),T=[...(neg?NEG:[]),...g.replace("~","").split("/").map(x=>x.trim()).filter(Boolean)];let i=-1;for(const t of T){i=findTerm(W,t);if(i>=0)break}if(i>=0){hit++;if(!neg){real++;if(at<0)at=i}}}
+  if(!real)return[0,""]}
+ else{const T=[...new Set(nm(p.x).split(" ").filter(w=>w.length>3&&!SKIP.has(w)))].map(w=>w.length>6?w.slice(0,-2):w);n=T.length||1;for(const t of T){const i=findTerm(W,t);if(i>=0){hit++;if(at<0)at=i}}hit=hit/n>=.6?n:hit/n>=.3?n/2:0}
+ const st=hit>=n?2:hit*2>=n?1:0;return[st,st&&at>=0?raw.slice(Math.max(0,at-4),at+7).join(" "):""]};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const LIMIT=600,OPEND=300;
+const parse=t=>{const B=[];for(let l of t.split("\n")){l=l.trim();if(!l)continue;let m;
+ if(m=l.match(/^(Q|OP|STOP|COMP)(?:\s+(during|after))?\s*:\s*(.*?)(?:\|\s*(\d+)\s*)?$/i)){const b={k:m[1].toUpperCase(),w:m[2]?.toLowerCase()||"",q:m[3].trim(),t:+m[4]||75,kw:[],p:[]};
+  if(b.k==="STOP"){const i=b.q.indexOf(">");if(i>=0){b.kw=b.q.slice(0,i).split(",").map(norm).filter(Boolean);b.q=b.q.slice(i+1).trim()}}B.push(b)}
+ else if(B.length&&(m=l.match(/^([!\-•*])?\s*(.*)$/))&&m[2]){let x=m[2],k="",r="";x=x.replace(/\{([^}]*)\}/,(_,v)=>(k=v.trim(),"")).replace(/\[([^\]]+)\]\s*$/,(_,v)=>(r=v.trim(),"")).trim();B.at(-1).p.push({x,c:m[1]==="!",r,k})}}return B};
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const ref=r=>r.split(",").map(x=>{const m=x.trim().match(/^([KF])(\d+)$/);return m?(m[1]==="K"?"Kirk p. ":"Farquharson p. ")+m[2]:x.trim()}).join(", ");
+const base=RAW.map(([id,name,sc,body])=>({id,name,sc,body:body.trim()}));
+let S={view:"home",sid:"chole",voice:SET.voice,blk:[],log:[],done:[],order:[],cur:0,el:0,bt:0,txt:"",line:"",res:[],errs:[],probed:false,resume:false,aid:null,at:null,edit:null,open:null};
+let mine={},tries=[],store=null,dict,samp,tts,listening=false,busy=false,thinking=false,run=0,unsaved=false,lastT=0,deb;
+const stations=()=>[...base.map(b=>mine[b.id]?{...b,...mine[b.id]}:b),...Object.values(mine).filter(m=>!base.some(b=>b.id===m.id))];
+const cur=()=>stations().find(s=>s.id===S.sid)||stations()[0];
+const pct=a=>{let g=0,t=0;for(const r of a)if(r.st)r.p.forEach((p,i)=>{const w=p.c?2:1;t+=w;g+=w*r.st[i]/2});return t?Math.round(100*g/t):0};
+const critMiss=a=>a.flatMap(r=>r.st?r.p.filter((p,i)=>p.c&&r.st[i]===0):[]);
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+let nt;const note=m=>{const n=$("#note");n.textContent=m;n.hidden=false;clearTimeout(nt);nt=setTimeout(()=>n.hidden=true,6000)};
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>';
+const kind=b=>({Q:"Preparation",OP:"The operation",STOP:"Critical point"})[b.k]||(b.w==="during"?"Complication during surgery":b.w==="after"?"Complication after surgery":"Complication");
+const talk=(log,open)=>log.length?`<details ${open?"open":""}><summary>Transcript</summary>${log.map(l=>`<p class="say"><b>${l.w==="ex"?"Examiner":"You"}</b> ${esc(l.x)}</p>`).join("")}</details>`:"";
+
+const V={
+home(){const s=cur(),B=parse(s.body),n=k=>B.filter(b=>b.k===k).length;return `<section class="band drape"><div class="stage"><div><h1>${esc(s.name)}</h1><p>${esc(s.sc)}</p><p class="soft">10 minutes. The examiner will stop you at critical points, then move to complications during and after surgery.</p>
+<div class="row"><button data-a="voice" aria-pressed="${S.voice}">Examiner voice: ${S.voice?"on":"off"}</button><button data-a="auto" aria-pressed="${SET.auto}">Microphone opens by itself: ${SET.auto?"on":"off"}</button></div><label for="acc" class="acc">Your accent <select id="acc">${[["en-GB","British"],["en-SG","Singaporean"],["en-IN","Indian"],["en-US","American"],["en-AU","Australian"]].map(([v,n])=>`<option value="${v}" ${v===SET.acc?"selected":""}>${n} English</option>`).join("")}</select></label></div>
+<div class="hole"><button class="mic" data-a="begin" id="begin">${MIC}Begin viva</button></div></div></section>
+<section class="band"><div class="row" style="margin-bottom:18px"><h2 style="margin-right:auto">Choose a station</h2><button data-a="random">Surprise me</button><button data-a="new">Add station</button></div>
+${stations().map(x=>{const l=tries.filter(t=>t.sid===x.id);return `<div class="st ${x.id===s.id?"sel":""}"><button class="pick" data-a="pick" data-v="${esc(x.id)}" aria-pressed="${x.id===s.id}"><h3>${esc(x.name)}</h3><span class="soft">${l.length?`Last score ${+l[0].pct}%, best ${Math.max(...l.map(t=>+t.pct))}%, ${l.length} ${l.length>1?"attempts":"attempt"}`:"Not attempted"}${mine[x.id]?", your template":""}</span></button><button data-a="edit" data-v="${esc(x.id)}">Edit template</button></div>`}).join("")}
+<p class="soft" style="margin-top:18px;max-width:72ch"><small>Marking points are summarised from Kirk's General Surgical Operations and Farquharson's Textbook of Operative General Surgery, 10th edition, with page numbers. Both are more than ten years old, so check current guidelines where practice has changed. Speech is turned into text by your browser, which may send the audio to its maker, so never mention real patient details.</small></p></section>`},
+viva(){const b=S.blk[S.cur];return `<section class="band drape ${b.k==="STOP"?"halt":""}"><div class="stage"><div><div class="row"><span class="clock" id="clock">${mmss(LIMIT-S.el)}</span><span class="soft">left. ${esc(kind(b))}</span></div><h1 class="ask" id="line">${esc(S.line)}</h1>
+<div class="row"><button data-a="say" ${tts?"":"hidden"}>Repeat</button></div></div>
+<div class="hole"><button class="mic" data-a="mic" id="mic">${MIC}<span id="mict">Answer</span></button><p class="soft" id="mich" role="status"></p></div></div></section>
+<section class="band gap"><label for="ans" style="margin:0">Your answer</label><textarea id="ans" placeholder="Your words appear here as you speak. The examiner may interrupt.">${esc(S.txt)}</textarea><p class="soft" id="part" aria-live="off"></p>
+<div class="row"><button class="go" data-a="done" id="done">I have finished this answer</button><button class="txt" data-a="end">End viva and mark</button></div>${talk(S.log.slice(0,-1))}</section>`},
+report(){const t=S.open,a=t?t.qs:S.res,left=a.filter(x=>!x.st&&!x.err).length,cm=critMiss(a),errs=(t?t.errs:S.errs)||[],name=t?t.name:cur().name,miss=t?t.missed||[]:S.blk.filter((_,i)=>!S.done.includes(i)),el=t?t.el:S.el;
+return `<section class="band drape"><div class="stage"><div><p class="soft">Viva report</p><h1>${esc(name)}</h1><p>${left?"Marking your answers.":cm.length?`${cm.length} critical ${cm.length>1?"points":"point"} missed`:"No critical point fully missed"}</p>
+<div class="row">${t?'<button data-a="progress">Back to progress</button>':'<button class="go" data-a="begin">Repeat this station</button><button data-a="home">Choose another</button>'}</div></div><div class="hole"><div class="big">${left?"...":pct(a)+"%"}</div><p class="soft">${a.length} of ${a.length+miss.length} parts reached${el?`, ${mmss(el)} used`:""}</p></div></div></section>
+<section class="band gap">${errs.length?`<h2>Check what you said</h2><ul>${errs.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`:""}${cm.length?`<h2>Say these next time</h2><ul>${cm.map(p=>`<li>${esc(p.x)}${p.r?` <span class="soft">${esc(ref(p.r))}</span>`:""}</li>`).join("")}</ul>`:""}
+<h2>Part by part</h2><p class="soft" style="max-width:72ch">These are suggested marks, found by listening for key words. Read what you said under each point and press any mark that is wrong to change it.</p>${a.map((r,i)=>`<details><summary>${r.k?esc(kind(r))+": ":""}${esc(r.q)} ${r.st?`<span class="hot">${pct([r])}%</span>`:""}</summary><div class="gap" style="padding-top:14px">${marked(r,i,!!t)}</div></details>`).join("")}
+${miss.length?`<h2>Not reached</h2><p class="soft">These are not counted in your score.</p>${miss.map(b=>`<details><summary>${esc(b.q)}</summary><ul>${b.p.map(p=>`<li>${esc(p.x)}${p.c?' <span class="crit">Critical</span>':""}${p.r?` <span class="soft">${esc(ref(p.r))}</span>`:""}</li>`).join("")}</ul></details>`).join("")}`:""}
+${talk((t?t.log:S.log)||[])}${unsaved?'<p class="soft">This attempt is not saved, because storage is unavailable in this view.</p>':""}</section>`},
+progress(){const miss={};for(const t of tries)for(const r of t.qs)r.p.forEach((p,i)=>{const m=miss[t.name+"|"+p.x]??={x:p.x,n:t.name,c:p.c,r:p.r,miss:0,seen:0};m.seen++;if(r.st[i]===0)m.miss++});
+const top=Object.values(miss).filter(m=>m.miss).sort((a,b)=>b.miss*(b.c?2:1)-a.miss*(a.c?2:1)).slice(0,10);
+return `<section class="band gap"><h1>Progress</h1><div class="row"><button data-a="backup">Save a backup file</button><button data-a="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup file"></div><p class="soft">Scores and your own templates are kept only in this browser.</p>${tries.length?`<div class="two"><div><h2 style="margin-bottom:12px">Attempts</h2>${tries.map(t=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><button class="pick" data-a="open" data-v="${esc(t.id)}"><div class="row"><b style="margin-right:auto">${esc(t.name)}</b><b>${+t.pct}%</b></div><div class="bar"><i style="width:${+t.pct}%"></i></div><span class="soft">${new Date(t.at).toLocaleString([], {day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}, ${t.qs.length} parts</span></button></div>`).join("")}</div>
+<div><h2 style="margin-bottom:12px">Points you miss most</h2>${top.map(m=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><b>${esc(m.x)}</b><br><span class="soft">${esc(m.n)}, missed ${m.miss} of ${m.seen}${m.r?". "+esc(ref(m.r)):""}</span>${m.c?' <span class="crit">Critical</span>':""}</div>`).join("")||'<p class="soft">Nothing missed so far.</p>'}</div></div>`:'<p>Finish a viva and your scores and most-missed points will collect here.</p><button class="go" data-a="home">Choose a station</button>'}</section>`},
+edit(){const e=S.edit;return `<section class="band"><h1>${e.isNew?"Add station":"Edit template"}</h1><label for="ename">Operation</label><input id="ename" value="${esc(e.name)}"><label for="esc">Scenario read to the candidate</label><textarea id="esc" rows="3">${esc(e.sc)}</textarea><label for="tpl">Examiner script and marking points</label>
+<ul class="soft" style="padding-left:20px;margin:0 0 10px"><li>Q: an opening question</li><li>OP: the candidate describes the operation</li><li>STOP: trigger words, separated by commas &gt; what the examiner asks when one is said</li><li>COMP during: or COMP after: a complication question</li><li>Start a critical point with ! (2 marks) and any other point with - (1 mark)</li><li>Optional: | 75 after a question sets its seconds, and [K259] or [F328] after a point cites a page in Kirk or Farquharson</li><li>Marking words go in braces, as in {subtotal/partial + drain}: a slash means either, a plus means both are needed, and ~ stands for not, never, avoid or stop. Without braces the app uses the words of the point itself.</li></ul><textarea id="tpl" spellcheck="false">${esc(e.body)}</textarea>
+<div class="row" style="margin-top:16px"><button class="go" data-a="save">Save template</button><button data-a="home">Cancel</button>${mine[e.id]?`<button class="txt" data-a="reset">${base.some(b=>b.id===e.id)?"Restore the original":"Delete this station"}</button>`:""}</div></section>`}};
+const marked=(a,i,ro)=>!a.st?`<p>${a.err?esc(a.err):"Waiting to be marked."}</p>${a.err?`<div class="row"><button data-a="retry">Try marking again</button><button data-a="self" data-v="${i}">Mark it myself</button></div>`:""}`:
+`${a.fb?`<p style="max-width:70ch">${esc(a.fb)}</p>`:""}<div>${a.p.map((p,j)=>`<div class="pt"><button class="s${a.st[j]}" ${ro?"disabled":`data-a="flip" data-v="${i},${j}" title="Change this mark"`}>${["Missed","Partial","Said"][a.st[j]]}</button><div>${esc(p.x)}${p.c?' <span class="crit">Critical</span>':""}${a.ev?.[j]?`<div class="ev">You said: ${esc(a.ev[j])}</div>`:""}${p.r?`<div class="ev">${esc(ref(p.r))}</div>`:""}</div></div>`).join("")}</div>${ro?"":'<p class="soft"><small>Disagree with a mark? Press it to change it.</small></p>'}`;
+
+const draw=top=>{const op=[...document.querySelectorAll("#app details")].map(d=>d.open);$("#app").innerHTML=V[S.view]();if(!top)document.querySelectorAll("#app details").forEach((d,i)=>{if(op[i])d.open=true});
+ for(const[b,v]of[["#nhome","home"],["#nprog","progress"]])S.view===v?$(b).setAttribute("aria-current","page"):$(b).removeAttribute("aria-current");
+ if(S.view==="viva"){micUI();clockUI()}if(top)scrollTo(0,0)};
+const micUI=()=>{const b=$("#mic");if(!b)return;b.classList.toggle("on",listening);$("#mict").textContent=thinking?"Wait":listening?"Finish":"Answer";b.disabled=!dict||thinking;$("#done").disabled=thinking;
+ $("#mich").textContent=thinking?"The examiner is considering your answer. The clock is paused.":dict===undefined?"Checking for a microphone":dict===null?"This browser has no speech recognition. Open this page in Chrome, or type your answer.":listening?"Listening. A short beep between sentences is normal. Press when you have finished.":"Press and speak to the examiner."};
+const clockUI=()=>{const c=$("#clock");if(c){c.textContent=mmss(LIMIT-S.el);c.classList.toggle("over",LIMIT-S.el<=120)}};
+let sayN=0;const say=()=>{const n=++sayN,go=()=>{if(n===sayN&&SET.auto&&dict&&S.view==="viva"&&!listening&&!busy&&document.activeElement?.id!=="ans"&&!document.hidden)startMic()};if(S.voice&&tts&&S.line)tts.speak(S.line).then(go,()=>{});else setTimeout(go,500)};
+const startMic=()=>{const p=dict.start();hush();p.catch(micFail)};
+const micFail=e=>{listening=false;micUI();const c=e?.code||e;note(c==="not-allowed"||c==="service-not-allowed"?"The microphone is blocked. Tap the icon beside the web address, allow the microphone, then press Answer.":c==="network"?"Speech recognition needs the internet. Check your connection, or type your answer.":c==="audio-capture"?"No microphone was found, or another app is using it.":"The microphone stopped. Press Answer to carry on.")};
+const hush=()=>{try{tts?.stop()?.catch?.(()=>{})}catch{}};
+const stopMic=async()=>{if(dict&&listening){try{await dict.stop()}catch{}}listening=false};
+
+/* examiner */
+const left=k=>(k==="COMP"?S.order:S.blk.map((_,i)=>i)).filter(i=>S.blk[i].k===k&&!S.done.includes(i));
+const speakAs=(x)=>{S.line=x;S.log.push({w:"ex",b:S.cur,x});S.txt="";S.bt=0;S.view="viva";draw(true);say()};
+const ask=(i,lead="",line)=>{S.cur=i;S.probed=false;if(!S.done.includes(i))S.done.push(i);speakAs((lead+" "+(line||S.blk[i].q)).trim())};
+const take=async()=>{hush();await stopMic();const x=($("#ans")?.value??S.txt).trim();if(x)S.log.push({w:"me",b:S.cur,x});S.txt="";const e=$("#ans");if(e){e.value="";e.blur()}return x};
+const advance=(lead="")=>{const k=S.blk[S.cur].k;
+ if(k==="STOP"&&S.resume&&S.el<OPEND){S.resume=false;return ask(S.blk.findIndex(b=>b.k==="OP"),"","Thank you. Assume that is dealt with. Carry on with the operation from there.")}
+ S.resume=false;const n=left("Q")[0]??left("OP")[0]??left("STOP")[0]??left("COMP")[0];
+ n===undefined?finish("Thank you. That completes the station."):ask(n,lead||(S.blk[n].k==="COMP"?"Let us move on.":""))};
+const words=()=>S.log.filter(l=>l.w==="me"&&S.blk[l.b].k==="OP").concat({x:S.txt}).reduce((n,l)=>n+l.x.split(/\s+/).filter(Boolean).length,0);
+/* runs at a pause in speech: interrupt at a critical point, or move on when time for this part is over */
+const check=async()=>{if(busy||S.view!=="viva"||!S.txt.trim())return;const b=S.blk[S.cur],r=run;let go;
+ if(b.k==="OP"){const T=" "+norm(S.txt),hit=words()>=12?left("STOP").map(i=>[i,Math.min(...S.blk[i].kw.map(k=>{const p=T.indexOf(" "+k);return p<0?1e9:p}))]).filter(x=>x[1]<1e9).sort((a,b)=>a[1]-b[1])[0]:null;
+  if(hit)go=()=>{S.resume=true;ask(hit[0])};else if(S.el>=OPEND)go=()=>advance("Let me stop you there.")}
+ else if(S.bt>b.t)go=()=>advance("Thank you. Moving on.");
+ if(!go)return;busy=true;await take();busy=false;if(r===run&&S.view==="viva")go()};
+const PRESS=["Is there anything else essential that you would do here?","You have left out something important. What is it?","Before we move on, what else must you not forget?"];
+const probe=b=>b.p.some(p=>p.c&&score(p,partText(S.cur))[0]<2)?PRESS[S.log.length%PRESS.length]:"";
+/* steps of the operation and the critical points are marked on the same words, since they overlap */
+const partText=i=>{const op=k=>k==="OP"||k==="STOP";return S.log.filter(l=>l.w==="me"&&(l.b===i||op(S.blk[i].k)&&op(S.blk[l.b].k))).map(l=>l.x).join(" ")};
+const answered=async()=>{if(busy||S.view!=="viva")return;busy=true;const r=run,b=S.blk[S.cur],x=await take();
+ if(r!==run||S.view!=="viva"){busy=false;return}
+ if((b.k==="STOP"||b.k==="COMP")&&!S.probed&&x&&S.el<LIMIT-40){const q=probe(b);
+  if(q){S.probed=true;busy=false;return speakAs(q)}}
+ busy=false;advance()};
+const finish=async line=>{await take();run++;awake(false);S.res=S.done.map(i=>{const b=S.blk[i];return{q:b.q,k:b.k,w:b.w,p:b.p,b:i,text:S.log.filter(l=>l.w==="me"&&l.b===i).map(l=>l.x).join(" ")}});S.errs=[];S.open=null;
+ if(!S.log.some(l=>l.w==="me")){S.view="home";draw(true);return note("No answer was recorded, so nothing was marked.")}
+ S.view="report";draw(true);if(line&&S.voice&&tts)tts.speak(line,{language:"en"}).catch(()=>{});mark()};
+setInterval(()=>{const n=Date.now(),d=(n-lastT)/1000;lastT=n;if(S.view!=="viva"||thinking)return;S.el+=d;S.bt+=d;clockUI();if(S.el>=LIMIT&&!busy){S.el=LIMIT;busy=true;finish("Time. Thank you.").finally(()=>busy=false)}},500);
+
+const mark=()=>{for(const a of S.res){const m=a.p.map(p=>score(p,partText(a.b)));a.st=m.map(x=>x[0]);a.ev=m.map(x=>x[1])}saveTry();draw()};
+const write=(kind,id,val)=>{try{const o=LS.get(kind,{});if(val)o[id]=val;else delete o[id];LS.set(kind,o);return true}catch{note("That could not be saved. This browser's storage may be full or blocked.");return false}};
+const num=v=>Number(v)||0;
+const load=()=>{mine=LS.get("templates",{});tries=Object.values(LS.get("attempts",{})).map(t=>({...t,pct:num(t.pct),at:num(t.at),qs:t.qs.map(q=>({...q,st:q.st.map(v=>Math.min(2,Math.max(0,num(v))))}))})).sort((a,b)=>b.at-a.at)};
+const saveTry=()=>{if(!S.res.length||S.res.some(a=>!a.st))return;const pk=p=>({x:p.x,c:p.c,r:p.r||""}),t={id:S.aid,sid:S.sid,name:cur().name,at:S.at??=Date.now(),pct:pct(S.res),el:Math.round(S.el),errs:S.errs,log:S.log,
+ qs:S.res.map(a=>({q:a.q,k:a.k,w:a.w,p:a.p.map(pk),st:a.st,ev:a.ev||[],fb:a.fb||"",text:a.text})),missed:S.blk.filter((_,i)=>!S.done.includes(i)).map(b=>({q:b.q,k:b.k,w:b.w,p:b.p.map(pk)}))};
+ tries=[t,...tries.filter(x=>x.id!==t.id)];unsaved=!write("attempts",t.id,t)};
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const inViva=()=>{if(S.view!=="viva")return false;note("Press End viva and mark first.");return true};
+const A={
+home(){if(inViva())return;hush();S.open=null;S.view="home";draw(true)},progress(){if(inViva())return;hush();S.open=null;S.view="progress";draw(true)},
+pick(v){S.sid=v;draw(true)},random(){const o=stations().filter(s=>s.id!==S.sid);S.sid=o[Math.floor(Math.random()*o.length)].id;draw(true)},voice(){SET.voice=S.voice=!S.voice;keep();draw()},auto(){SET.auto=!SET.auto;keep();draw()},
+backup(){const b=new Blob([JSON.stringify({app:"viva",attempts:LS.get("attempts",{}),templates:LS.get("templates",{})})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);const d=new Date();a.download=`viva-backup-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},restore(){$("#file").click()},
+begin(){const s=cur(),B=parse(s.body);if(!B.length)return note("This station has no questions yet.");run++;awake(true);const at=w=>shuf(B.map((b,i)=>[b,i]).filter(([b])=>b.k==="COMP"&&(b.w==="after")===w).map(x=>x[1])),d=at(false),f=at(true),o=[];while(d.length||f.length){if(d.length)o.push(d.shift());if(f.length)o.push(f.shift())}
+ Object.assign(S,{blk:B,order:o,log:[],done:[],res:[],errs:[],el:0,bt:0,resume:false,open:null,at:null,aid:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)});unsaved=false;busy=thinking=false;lastT=Date.now();ask(left("Q")[0]??left("OP")[0]??0,s.sc)},
+say(){if(listening)return note("Finish speaking first to hear the question again.");if(tts)tts.speak(S.line,{language:"en"}).catch(()=>{})},
+mic(){if(!dict||busy)return;if(listening)return answered();sayN++;startMic()},
+done:answered,
+async end(){if(busy&&!thinking)return;thinking=false;busy=true;await finish();busy=false},
+flip(v){const[i,j]=v.split(",").map(Number),a=S.res[i];a.st[j]=(a.st[j]+1)%3;saveTry();draw()},
+retry(v,b){b.disabled=true;b.textContent="Marking";mark()},
+self(v){const a=S.res[+v];a.err=null;a.st=a.p.map(()=>0);a.fb="Press each mark to change it to Partial or Said.";saveTry();draw()},
+open(v){S.open=tries.find(t=>t.id===v);S.view="report";draw(true)},
+edit(v){S.edit={...stations().find(x=>x.id===v)};S.view="edit";draw(true)},
+new(){S.edit={id:"c"+Date.now().toString(36),name:"",sc:"",isNew:true,body:"Q: How do you prepare and consent this patient? | 75\n! \n- \nOP: Take me through the operation.\n! \n- \nSTOP: trigger word, another word > Stop there. What must you check here? | 75\n! \nCOMP during: What if there is sudden bleeding? | 75\n! \nCOMP after: On day three the patient is unwell. What do you do? | 75\n! "};S.view="edit";draw(true)},
+save(){const e={id:S.edit.id,name:$("#ename").value.trim(),sc:$("#esc").value.trim(),body:$("#tpl").value.split("\n").filter(l=>!/^\s*[!\-•*]?\s*$/.test(l)).join("\n")};Object.assign(S.edit,e);const q=parse(e.body);
+ if(!e.name)return note("Give the operation a name.");if(!q.length||q.some(x=>!x.q||!x.p.length))return note("Each question needs its text and at least one marking point.");
+ mine[e.id]=e;if(!write("templates",e.id,e))note("Saved for this visit only.");S.sid=e.id;S.view="home";draw(true)},
+reset(_,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Press again to confirm";return}const id=S.edit.id;delete mine[id];write("templates",id,null);if(!base.some(x=>x.id===id))S.sid="chole";S.view="home";draw(true)}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener("input",e=>{if(e.target.id==="ans"){S.txt=e.target.value;clearTimeout(deb);deb=setTimeout(check,1600)}});
+document.addEventListener("change",async e=>{if(e.target.id==="acc"){SET.acc=e.target.value;keep()}
+ if(e.target.id==="file"&&e.target.files[0]){try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=="viva"||!Object.values(o.attempts).every(t=>t.id&&t.name&&Array.isArray(t.qs)&&t.qs.every(q=>Array.isArray(q.st)&&Array.isArray(q.p)))||!Object.values(o.templates).every(t=>t.id&&typeof t.body==="string"))throw 0;for(const k of["attempts","templates"])LS.set(k,{...LS.get(k,{}),...o[k]});load();draw();note("Backup restored.")}catch{note("That file is not a backup from this app.")}}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.view==="viva")awake(true)});
+dict=Speech;tts=Voice;load();
+if(dict){dict.onPartial(({text})=>{const p=$("#part");if(p)p.textContent=text});
+ dict.onFinal(({text})=>{const p=$("#part"),t=$("#ans");if(p)p.textContent="";if(!t||S.view!=="viva")return;S.txt=t.value=(t.value.trimEnd()+" "+text).trimStart();t.scrollTop=t.scrollHeight;if(!busy)setTimeout(check,0)});
+ dict.onState(({state})=>{listening=state==="listening";micUI()});dict.onError(micFail)}
+draw();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script></body></html>
