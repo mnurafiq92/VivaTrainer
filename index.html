@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Operative viva trainer</title>
-<meta name="theme-color" content="#0a4650">
+<meta name="theme-color" content="#2a1a52">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="viva-icon-192.png">
+<link rel="apple-touch-icon" href="viva-icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a1d);--ink:light-dark(#12262a,#e8f1f1);--soft:light-dark(#4b6165,#a3b8ba);--line:light-dark(#cfdcdd,#27444a);--field:light-dark(#fff,#0f2327);--drape:light-dark(#0d5560,#0a3f48);--drape2:#0a4650;--hot:light-dark(#b8430f,#ff9a63);--ok:light-dark(#0d6b5c,#6fd3bf);--mid:light-dark(#8a5a00,#f0c062)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151026);--ink:light-dark(#1d1533,#f3effc);--soft:light-dark(#5a5270,#b7aed0);--line:light-dark(#d9d4e6,#3a3157);--field:light-dark(#fff,#1f1838);--drape:light-dark(#ffcc33,#2b2050);--on:light-dark(#1d1533,#fff6da);--onsoft:light-dark(#4a3a10,#d3c8ee);--drape2:#2a1a52;--go:light-dark(#2a1a52,#ffcc33);--ongo:light-dark(#fff,#1d1533);--hot:light-dark(#b00d3a,#ff93ab);--ok:light-dark(#1a4fa3,#a3c0ff);--mid:light-dark(#7a5200,#ffd766)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -15,8 +15,8 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weig
 .band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1120px)/2))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--field);font-weight:500;cursor:pointer}
-button.go{background:#f07a3c;border-color:#f07a3c;color:#1d0e05;font-weight:700}button.txt{border:0;background:none;text-decoration:underline;padding-inline:4px}
-button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #f07a3c;outline-offset:2px}
+button.go{background:var(--go);border-color:var(--go);color:var(--ongo);font-weight:700}button.txt{border:0;background:none;text-decoration:underline;padding-inline:4px}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid light-dark(#5b35b5,#ffcc33);outline-offset:2px}
 textarea,input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}label{font-weight:700;display:block;margin:16px 0 6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.soft{color:var(--soft)}.hot{color:var(--hot)}small{font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -25,26 +25,26 @@ textarea,input,select{width:100%;padding:10px 12px;border:1px solid var(--line);
 header b{margin-right:auto}header button{background:none;border-color:transparent;color:#fff;padding-inline:10px}header button[aria-current=page]{border-color:#ffffff80}</style>
 <header><b>Operative viva trainer</b><button data-a="home" id="nhome">Stations</button><button data-a="progress" id="nprog">Progress</button></header>
 <style>
-.drape{background:var(--drape);color:#fff}.drape .soft{color:#c3dfe1}.drape button:not(.go,.mic){background:transparent;color:#fff;border-color:#ffffff70}
+.drape{background:var(--drape);color:var(--on)}.drape .soft{color:var(--onsoft)}.drape button:not(.go,.mic){background:transparent;color:inherit;border-color:currentColor}
 .stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .stage>div:first-child>*+*{margin-top:16px}
 .hole{justify-self:center;text-align:center;width:100%;max-width:300px}
-.mic{width:min(100%,230px);aspect-ratio:1;border-radius:50%;border:12px solid #ffffff30;background:#fbe9dd;background-clip:padding-box;color:#5a2408;padding:0;display:grid;place-content:center;justify-items:center;margin:0 auto 10px;font-weight:700;gap:6px;transition:border-color .2s}
-.mic svg{width:64px;height:64px}.mic.on{background-color:#f07a3c;color:#1d0e05;border-color:#ffd2b5;animation:p 1.6s infinite}@keyframes p{50%{border-color:#ffffff30}}
+.mic{width:min(100%,230px);aspect-ratio:1;border-radius:50%;border:12px solid light-dark(#2a1a5230,#ffcc3340);background:var(--go);background-clip:padding-box;color:light-dark(#ffcc33,#1d1533);padding:0;display:grid;place-content:center;justify-items:center;margin:0 auto 10px;font-weight:700;gap:6px;transition:border-color .2s}
+.mic svg{width:64px;height:64px}.mic.on{background-color:#c01040;color:#fff;border-color:light-dark(#c0104080,#ff93ab);animation:p 1.6s infinite}@keyframes p{50%{border-color:light-dark(#c0104020,#ff93ab30)}}
 .acc{font-weight:500;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0}.acc select{width:auto;min-height:44px;color:var(--ink)}
-.halt{background:light-dark(#8f330c,#7a2b0a)}.halt .soft{color:#ffe0cf}.ask{font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:700}.say{margin:10px 0;max-width:75ch}
-.clock{font-size:40px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.clock.over{color:#ffc09a}
+.halt{background:light-dark(#b50f3b,#7d0c2b);color:#fff}.halt .soft{color:#ffdbe3}.halt .mic{background-color:#fff;color:#9a0b31;border-color:#ffffff50}.halt .mic.on{background-color:#ffcc33;color:#1d1533;border-color:#ffffff}.ask{font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:700}.say{margin:10px 0;max-width:75ch}
+.clock{font-size:40px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}.clock.over{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
 .st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.st:last-child{border-bottom:1px solid var(--line)}
-.pick{all:unset;cursor:pointer;display:block;width:100%}.pick:focus-visible{outline:3px solid #f07a3c}.pick h3{font-size:19px}
+.pick{all:unset;cursor:pointer;display:block;width:100%}.pick:focus-visible{outline:3px solid light-dark(#5b35b5,#ffcc33)}.pick h3{font-size:19px}
 .sel .pick h3{color:var(--hot)}
 .pt{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .pt button{min-height:44px;padding:4px 8px;align-self:start;font-size:15px;font-weight:700}.s2{color:var(--ok)}.s1{color:var(--mid)}.s0{color:var(--hot)}
 .ev{color:var(--soft);font-size:15px}.crit{font-size:14px;font-weight:700;color:var(--hot)}
-.big{font-size:56px;line-height:1;font-weight:800}.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#f07a3c}
+.big{font-size:56px;line-height:1;font-weight:800}.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:light-dark(#5b35b5,#ffcc33)}
 .gap>*+*{margin-top:16px}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:28px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
 #tpl{min-height:420px;font:15px/1.5 ui-monospace,Menlo,monospace}#ans{min-height:150px;line-height:1.6}
-#note{position:fixed;inset:auto 16px 16px;margin:auto;max-width:520px;background:#12262a;color:#fff;padding:12px 16px;border-radius:8px;border:1px solid #ffffff50}
+#note{position:fixed;inset:auto 16px 16px;margin:auto;max-width:520px;background:#1d1533;color:#fff;padding:12px 16px;border-radius:8px;border:1px solid #ffffff50}
 @media(max-width:620px){.stage{grid-template-columns:minmax(0,1fr)}.mic{width:170px}.st{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="app"><section class="band drape"><h1>Laparoscopic cholecystectomy</h1><p class="soft">Loading stations</p></section></main>
@@ -474,8 +474,8 @@ const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const ref=r=>r.split(",").map(x=>{const m=x.trim().match(/^([KF])(\d+)$/);return m?(m[1]==="K"?"Kirk p. ":"Farquharson p. ")+m[2]:x.trim()}).join(", ");
 const base=RAW.map(([id,name,sc,body])=>({id,name,sc,body:body.trim()}));
 let S={view:"home",sid:"chole",voice:SET.voice,blk:[],log:[],done:[],order:[],cur:0,el:0,bt:0,txt:"",line:"",res:[],errs:[],probed:false,resume:false,aid:null,at:null,edit:null,open:null};
-let mine={},tries=[],store=null,dict,samp,tts,listening=false,busy=false,thinking=false,run=0,unsaved=false,lastT=0,deb;
-const stations=()=>[...base.map(b=>mine[b.id]?{...b,...mine[b.id]}:b),...Object.values(mine).filter(m=>!base.some(b=>b.id===m.id))];
+let tries=[],store=null,dict,samp,tts,listening=false,busy=false,thinking=false,run=0,unsaved=false,lastT=0,deb;
+let LIST=base;const stations=()=>LIST;
 const cur=()=>stations().find(s=>s.id===S.sid)||stations()[0];
 const pct=a=>{let g=0,t=0;for(const r of a)if(r.st)r.p.forEach((p,i)=>{const w=p.c?2:1;t+=w;g+=w*r.st[i]/2});return t?Math.round(100*g/t):0};
 const critMiss=a=>a.flatMap(r=>r.st?r.p.filter((p,i)=>p.c&&r.st[i]===0):[]);
@@ -489,9 +489,8 @@ const V={
 home(){const s=cur(),B=parse(s.body),n=k=>B.filter(b=>b.k===k).length;return `<section class="band drape"><div class="stage"><div><h1>${esc(s.name)}</h1><p>${esc(s.sc)}</p><p class="soft">10 minutes. The examiner will stop you at critical points, then move to complications during and after surgery.</p>
 <div class="row"><button data-a="voice" aria-pressed="${S.voice}">Examiner voice: ${S.voice?"on":"off"}</button><button data-a="auto" aria-pressed="${SET.auto}">Microphone opens by itself: ${SET.auto?"on":"off"}</button></div><label for="acc" class="acc">Your accent <select id="acc">${[["en-GB","British"],["en-SG","Singaporean"],["en-IN","Indian"],["en-US","American"],["en-AU","Australian"]].map(([v,n])=>`<option value="${v}" ${v===SET.acc?"selected":""}>${n} English</option>`).join("")}</select></label></div>
 <div class="hole"><button class="mic" data-a="begin" id="begin">${MIC}Begin viva</button></div></div></section>
-<section class="band"><div class="row" style="margin-bottom:18px"><h2 style="margin-right:auto">Choose a station</h2><button data-a="random">Surprise me</button><button data-a="new">Add station</button></div>
-${stations().map(x=>{const l=tries.filter(t=>t.sid===x.id);return `<div class="st ${x.id===s.id?"sel":""}"><button class="pick" data-a="pick" data-v="${esc(x.id)}" aria-pressed="${x.id===s.id}"><h3>${esc(x.name)}</h3><span class="soft">${l.length?`Last score ${+l[0].pct}%, best ${Math.max(...l.map(t=>+t.pct))}%, ${l.length} ${l.length>1?"attempts":"attempt"}`:"Not attempted"}${mine[x.id]?", your template":""}</span></button><button data-a="edit" data-v="${esc(x.id)}">Edit template</button></div>`}).join("")}
-<p class="soft" style="margin-top:18px;max-width:72ch"><small>Marking points are summarised from Kirk's General Surgical Operations and Farquharson's Textbook of Operative General Surgery, 10th edition, with page numbers. Both are more than ten years old, so check current guidelines where practice has changed. Speech is turned into text by your browser, which may send the audio to its maker, so never mention real patient details.</small></p></section>`},
+<section class="band"><div class="row" style="margin-bottom:18px"><h2 style="margin-right:auto">Choose a station</h2><button data-a="random">Surprise me</button></div>
+${stations().map(x=>{const l=tries.filter(t=>t.sid===x.id);return `<div class="st ${x.id===s.id?"sel":""}"><button class="pick" data-a="pick" data-v="${esc(x.id)}" aria-pressed="${x.id===s.id}"><h3>${esc(x.name)}</h3><span class="soft">${l.length?`Last score ${+l[0].pct}%, best ${Math.max(...l.map(t=>+t.pct))}%, ${l.length} ${l.length>1?"attempts":"attempt"}`:"Not attempted"}</span></button></div>`}).join("")}</section>`},
 viva(){const b=S.blk[S.cur];return `<section class="band drape ${b.k==="STOP"?"halt":""}"><div class="stage"><div><div class="row"><span class="clock" id="clock">${mmss(LIMIT-S.el)}</span><span class="soft">left. ${esc(kind(b))}</span></div><h1 class="ask" id="line">${esc(S.line)}</h1>
 <div class="row"><button data-a="say" ${tts?"":"hidden"}>Repeat</button></div></div>
 <div class="hole"><button class="mic" data-a="mic" id="mic">${MIC}<span id="mict">Answer</span></button><p class="soft" id="mich" role="status"></p></div></div></section>
@@ -506,11 +505,8 @@ ${miss.length?`<h2>Not reached</h2><p class="soft">These are not counted in your
 ${talk((t?t.log:S.log)||[])}${unsaved?'<p class="soft">This attempt is not saved, because storage is unavailable in this view.</p>':""}</section>`},
 progress(){const miss={};for(const t of tries)for(const r of t.qs)r.p.forEach((p,i)=>{const m=miss[t.name+"|"+p.x]??={x:p.x,n:t.name,c:p.c,r:p.r,miss:0,seen:0};m.seen++;if(r.st[i]===0)m.miss++});
 const top=Object.values(miss).filter(m=>m.miss).sort((a,b)=>b.miss*(b.c?2:1)-a.miss*(a.c?2:1)).slice(0,10);
-return `<section class="band gap"><h1>Progress</h1><div class="row"><button data-a="backup">Save a backup file</button><button data-a="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup file"></div><p class="soft">Scores and your own templates are kept only in this browser.</p>${tries.length?`<div class="two"><div><h2 style="margin-bottom:12px">Attempts</h2>${tries.map(t=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><button class="pick" data-a="open" data-v="${esc(t.id)}"><div class="row"><b style="margin-right:auto">${esc(t.name)}</b><b>${+t.pct}%</b></div><div class="bar"><i style="width:${+t.pct}%"></i></div><span class="soft">${new Date(t.at).toLocaleString([], {day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}, ${t.qs.length} parts</span></button></div>`).join("")}</div>
-<div><h2 style="margin-bottom:12px">Points you miss most</h2>${top.map(m=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><b>${esc(m.x)}</b><br><span class="soft">${esc(m.n)}, missed ${m.miss} of ${m.seen}${m.r?". "+esc(ref(m.r)):""}</span>${m.c?' <span class="crit">Critical</span>':""}</div>`).join("")||'<p class="soft">Nothing missed so far.</p>'}</div></div>`:'<p>Finish a viva and your scores and most-missed points will collect here.</p><button class="go" data-a="home">Choose a station</button>'}</section>`},
-edit(){const e=S.edit;return `<section class="band"><h1>${e.isNew?"Add station":"Edit template"}</h1><label for="ename">Operation</label><input id="ename" value="${esc(e.name)}"><label for="esc">Scenario read to the candidate</label><textarea id="esc" rows="3">${esc(e.sc)}</textarea><label for="tpl">Examiner script and marking points</label>
-<ul class="soft" style="padding-left:20px;margin:0 0 10px"><li>Q: an opening question</li><li>OP: the candidate describes the operation</li><li>STOP: trigger words, separated by commas &gt; what the examiner asks when one is said</li><li>COMP during: or COMP after: a complication question</li><li>Start a critical point with ! (2 marks) and any other point with - (1 mark)</li><li>Optional: | 75 after a question sets its seconds, and [K259] or [F328] after a point cites a page in Kirk or Farquharson</li><li>Marking words go in braces, as in {subtotal/partial + drain}: a slash means either, a plus means both are needed, and ~ stands for not, never, avoid or stop. Without braces the app uses the words of the point itself.</li></ul><textarea id="tpl" spellcheck="false">${esc(e.body)}</textarea>
-<div class="row" style="margin-top:16px"><button class="go" data-a="save">Save template</button><button data-a="home">Cancel</button>${mine[e.id]?`<button class="txt" data-a="reset">${base.some(b=>b.id===e.id)?"Restore the original":"Delete this station"}</button>`:""}</div></section>`}};
+return `<section class="band gap"><h1>Progress</h1><div class="row"><button data-a="backup">Save a backup file</button><button data-a="restore">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden aria-label="Backup file"></div><p class="soft">Scores are kept only in this browser.</p>${tries.length?`<div class="two"><div><h2 style="margin-bottom:12px">Attempts</h2>${tries.map(t=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><button class="pick" data-a="open" data-v="${esc(t.id)}"><div class="row"><b style="margin-right:auto">${esc(t.name)}</b><b>${+t.pct}%</b></div><div class="bar"><i style="width:${+t.pct}%"></i></div><span class="soft">${new Date(t.at).toLocaleString([], {day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}, ${t.qs.length} parts</span></button></div>`).join("")}</div>
+<div><h2 style="margin-bottom:12px">Points you miss most</h2>${top.map(m=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><b>${esc(m.x)}</b><br><span class="soft">${esc(m.n)}, missed ${m.miss} of ${m.seen}${m.r?". "+esc(ref(m.r)):""}</span>${m.c?' <span class="crit">Critical</span>':""}</div>`).join("")||'<p class="soft">Nothing missed so far.</p>'}</div></div>`:'<p>Finish a viva and your scores and most-missed points will collect here.</p><button class="go" data-a="home">Choose a station</button>'}</section>`}};
 const marked=(a,i,ro)=>!a.st?`<p>${a.err?esc(a.err):"Waiting to be marked."}</p>${a.err?`<div class="row"><button data-a="retry">Try marking again</button><button data-a="self" data-v="${i}">Mark it myself</button></div>`:""}`:
 `${a.fb?`<p style="max-width:70ch">${esc(a.fb)}</p>`:""}<div>${a.p.map((p,j)=>`<div class="pt"><button class="s${a.st[j]}" ${ro?"disabled":`data-a="flip" data-v="${i},${j}" title="Change this mark"`}>${["Missed","Partial","Said"][a.st[j]]}</button><div>${esc(p.x)}${p.c?' <span class="crit">Critical</span>':""}${a.ev?.[j]?`<div class="ev">You said: ${esc(a.ev[j])}</div>`:""}${p.r?`<div class="ev">${esc(ref(p.r))}</div>`:""}</div></div>`).join("")}</div>${ro?"":'<p class="soft"><small>Disagree with a mark? Press it to change it.</small></p>'}`;
 
@@ -559,7 +555,7 @@ setInterval(()=>{const n=Date.now(),d=(n-lastT)/1000;lastT=n;if(S.view!=="viva"|
 const mark=()=>{for(const a of S.res){const m=a.p.map(p=>score(p,partText(a.b)));a.st=m.map(x=>x[0]);a.ev=m.map(x=>x[1])}saveTry();draw()};
 const write=(kind,id,val)=>{try{const o=LS.get(kind,{});if(val)o[id]=val;else delete o[id];LS.set(kind,o);return true}catch{note("That could not be saved. This browser's storage may be full or blocked.");return false}};
 const num=v=>Number(v)||0;
-const load=()=>{mine=LS.get("templates",{});tries=Object.values(LS.get("attempts",{})).map(t=>({...t,pct:num(t.pct),at:num(t.at),qs:t.qs.map(q=>({...q,st:q.st.map(v=>Math.min(2,Math.max(0,num(v))))}))})).sort((a,b)=>b.at-a.at)};
+const load=()=>{tries=Object.values(LS.get("attempts",{})).map(t=>({...t,pct:num(t.pct),at:num(t.at),qs:t.qs.map(q=>({...q,st:q.st.map(v=>Math.min(2,Math.max(0,num(v))))}))})).sort((a,b)=>b.at-a.at)};
 const saveTry=()=>{if(!S.res.length||S.res.some(a=>!a.st))return;const pk=p=>({x:p.x,c:p.c,r:p.r||""}),t={id:S.aid,sid:S.sid,name:cur().name,at:S.at??=Date.now(),pct:pct(S.res),el:Math.round(S.el),errs:S.errs,log:S.log,
  qs:S.res.map(a=>({q:a.q,k:a.k,w:a.w,p:a.p.map(pk),st:a.st,ev:a.ev||[],fb:a.fb||"",text:a.text})),missed:S.blk.filter((_,i)=>!S.done.includes(i)).map(b=>({q:b.q,k:b.k,w:b.w,p:b.p.map(pk)}))};
  tries=[t,...tries.filter(x=>x.id!==t.id)];unsaved=!write("attempts",t.id,t)};
@@ -578,23 +574,19 @@ async end(){if(busy&&!thinking)return;thinking=false;busy=true;await finish();bu
 flip(v){const[i,j]=v.split(",").map(Number),a=S.res[i];a.st[j]=(a.st[j]+1)%3;saveTry();draw()},
 retry(v,b){b.disabled=true;b.textContent="Marking";mark()},
 self(v){const a=S.res[+v];a.err=null;a.st=a.p.map(()=>0);a.fb="Press each mark to change it to Partial or Said.";saveTry();draw()},
-open(v){S.open=tries.find(t=>t.id===v);S.view="report";draw(true)},
-edit(v){S.edit={...stations().find(x=>x.id===v)};S.view="edit";draw(true)},
-new(){S.edit={id:"c"+Date.now().toString(36),name:"",sc:"",isNew:true,body:"Q: How do you prepare and consent this patient? | 75\n! \n- \nOP: Take me through the operation.\n! \n- \nSTOP: trigger word, another word > Stop there. What must you check here? | 75\n! \nCOMP during: What if there is sudden bleeding? | 75\n! \nCOMP after: On day three the patient is unwell. What do you do? | 75\n! "};S.view="edit";draw(true)},
-save(){const e={id:S.edit.id,name:$("#ename").value.trim(),sc:$("#esc").value.trim(),body:$("#tpl").value.split("\n").filter(l=>!/^\s*[!\-•*]?\s*$/.test(l)).join("\n")};Object.assign(S.edit,e);const q=parse(e.body);
- if(!e.name)return note("Give the operation a name.");if(!q.length||q.some(x=>!x.q||!x.p.length))return note("Each question needs its text and at least one marking point.");
- mine[e.id]=e;if(!write("templates",e.id,e))note("Saved for this visit only.");S.sid=e.id;S.view="home";draw(true)},
-reset(_,b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Press again to confirm";return}const id=S.edit.id;delete mine[id];write("templates",id,null);if(!base.some(x=>x.id===id))S.sid="chole";S.view="home";draw(true)}};
+open(v){S.open=tries.find(t=>t.id===v);S.view="report";draw(true)}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener("input",e=>{if(e.target.id==="ans"){S.txt=e.target.value;clearTimeout(deb);deb=setTimeout(check,1600)}});
 document.addEventListener("change",async e=>{if(e.target.id==="acc"){SET.acc=e.target.value;keep()}
- if(e.target.id==="file"&&e.target.files[0]){try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=="viva"||!Object.values(o.attempts).every(t=>t.id&&t.name&&Array.isArray(t.qs)&&t.qs.every(q=>Array.isArray(q.st)&&Array.isArray(q.p)))||!Object.values(o.templates).every(t=>t.id&&typeof t.body==="string"))throw 0;for(const k of["attempts","templates"])LS.set(k,{...LS.get(k,{}),...o[k]});load();draw();note("Backup restored.")}catch{note("That file is not a backup from this app.")}}});
+ if(e.target.id==="file"&&e.target.files[0]){try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=="viva"||!Object.values(o.attempts).every(t=>t.id&&t.name&&Array.isArray(t.qs)&&t.qs.every(q=>Array.isArray(q.st)&&Array.isArray(q.p)))||!Object.values(o.templates||{}).every(t=>t.id&&typeof t.body==="string"))throw 0;for(const k of["attempts","templates"])LS.set(k,{...LS.get(k,{}),...o[k]});load();draw();note("Backup restored.")}catch{note("That file is not a backup from this app.")}}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.view==="viva")awake(true)});
 dict=Speech;tts=Voice;load();
 if(dict){dict.onPartial(({text})=>{const p=$("#part");if(p)p.textContent=text});
  dict.onFinal(({text})=>{const p=$("#part"),t=$("#ans");if(p)p.textContent="";if(!t||S.view!=="viva")return;S.txt=t.value=(t.value.trimEnd()+" "+text).trimStart();t.scrollTop=t.scrollHeight;if(!busy)setTimeout(check,0)});
  dict.onState(({state})=>{listening=state==="listening";micUI()});dict.onError(micFail)}
 draw();
+/* the owner's stations.json replaces the built-in stations for everyone */
+fetch("stations.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(o=>{const L=o?.stations;if(!Array.isArray(L)||!L.length||!L.every(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&typeof x.body==="string"&&parse(x.body).length))return;LIST=L.map(x=>({id:x.id,name:x.name,sc:String(x.sc||""),body:x.body}));if(!LIST.some(x=>x.id===S.sid))S.sid=LIST[0].id;if(S.view==="home")draw()}).catch(()=>{});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script></body></html>
