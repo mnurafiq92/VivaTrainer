@@ -39,7 +39,7 @@ header b{margin-right:auto}header button{background:none;border-color:transparen
 .sel .pick h3{color:var(--hot)}
 .pt{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .pt button{min-height:44px;padding:4px 8px;align-self:start;font-size:15px;font-weight:700}.s2{color:var(--ok)}.s1{color:var(--mid)}.s0{color:var(--hot)}
-.ev{color:var(--soft);font-size:15px}.crit{font-size:14px;font-weight:700;color:var(--hot)}
+.halt button.go{background:#fff;border-color:#fff;color:#8a0a2c}.ev{color:var(--soft);font-size:15px}.crit{font-size:14px;font-weight:700;color:var(--hot)}
 .big{font-size:56px;line-height:1;font-weight:800}.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:light-dark(#5b35b5,#ffcc33)}
 .gap>*+*{margin-top:16px}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;min-height:28px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
@@ -486,7 +486,7 @@ const kind=b=>({Q:"Preparation",OP:"The operation",STOP:"Critical point"})[b.k]|
 const talk=(log,open)=>log.length?`<details ${open?"open":""}><summary>Transcript</summary>${log.map(l=>`<p class="say"><b>${l.w==="ex"?"Examiner":"You"}</b> ${esc(l.x)}</p>`).join("")}</details>`:"";
 
 const V={
-home(){const s=cur(),B=parse(s.body),n=k=>B.filter(b=>b.k===k).length;return `<section class="band drape"><div class="stage"><div><h1>${esc(s.name)}</h1><p>${esc(s.sc)}</p><p class="soft">10 minutes. The examiner will stop you at critical points, then move to complications during and after surgery.</p>
+home(){const s=cur(),B=parse(s.body),n=k=>B.filter(b=>b.k===k).length;return `<section class="band drape"><div class="stage"><div><h1>${esc(s.name)}</h1><p>${esc(s.sc)}</p><p class="soft">10 minutes. Your time to shine.</p>
 <div class="row"><button data-a="voice" aria-pressed="${S.voice}">Examiner voice: ${S.voice?"on":"off"}</button><button data-a="auto" aria-pressed="${SET.auto}">Microphone opens by itself: ${SET.auto?"on":"off"}</button></div><label for="acc" class="acc">Your accent <select id="acc">${[["en-GB","British"],["en-SG","Singaporean"],["en-IN","Indian"],["en-US","American"],["en-AU","Australian"]].map(([v,n])=>`<option value="${v}" ${v===SET.acc?"selected":""}>${n} English</option>`).join("")}</select></label></div>
 <div class="hole"><button class="mic" data-a="begin" id="begin">${MIC}Begin viva</button></div></div></section>
 <section class="band"><div class="row" style="margin-bottom:18px"><h2 style="margin-right:auto">Choose a station</h2><button data-a="random">Surprise me</button></div>
@@ -496,6 +496,8 @@ viva(){const b=S.blk[S.cur];return `<section class="band drape ${b.k==="STOP"?"h
 <div class="hole"><button class="mic" data-a="mic" id="mic">${MIC}<span id="mict">Answer</span></button><p class="soft" id="mich" role="status"></p></div></div></section>
 <section class="band gap"><label for="ans" style="margin:0">Your answer</label><textarea id="ans" placeholder="Your words appear here as you speak. The examiner may interrupt.">${esc(S.txt)}</textarea><p class="soft" id="part" aria-live="off"></p>
 <div class="row"><button class="go" data-a="done" id="done">I have finished this answer</button><button class="txt" data-a="end">End viva and mark</button></div>${talk(S.log.slice(0,-1))}</section>`},
+verdict(){const v=S.ver,b=S.blk[v.b];return `<section class="band drape ${v.g<2?"halt":""}"><div class="row"><span class="clock" id="clock">${mmss(LIMIT-S.el)}</span><span class="soft">left. Clock paused</span></div><h1 class="ask" id="line" style="margin:16px 0">${esc(v.head)}</h1><div class="row"><button class="go" data-a="cont">Continue</button><button data-a="say" ${tts?"":"hidden"}>Repeat</button></div></section>
+<section class="band gap"><p class="soft">She asked</p><h3>${esc(b.q)}</h3><h2>Expected answer</h2><div>${b.p.map((p,j)=>`<div class="pt"><b class="s${v.m[j]}">${["Not heard","Partly","Said"][v.m[j]]}</b><div>${esc(p.x)}${p.c?' <span class="crit">Critical</span>':""}${p.r?`<div class="ev">${esc(ref(p.r))}</div>`:""}</div></div>`).join("")}</div><div class="row"><button class="txt" data-a="end">End viva and mark</button></div></section>`},
 report(){const t=S.open,a=t?t.qs:S.res,left=a.filter(x=>!x.st&&!x.err).length,cm=critMiss(a),errs=(t?t.errs:S.errs)||[],name=t?t.name:cur().name,miss=t?t.missed||[]:S.blk.filter((_,i)=>!S.done.includes(i)),el=t?t.el:S.el;
 return `<section class="band drape"><div class="stage"><div><p class="soft">Viva report</p><h1>${esc(name)}</h1><p>${left?"Marking your answers.":cm.length?`${cm.length} critical ${cm.length>1?"points":"point"} missed`:"No critical point fully missed"}</p>
 <div class="row">${t?'<button data-a="progress">Back to progress</button>':'<button class="go" data-a="begin">Repeat this station</button><button data-a="home">Choose another</button>'}</div></div><div class="hole"><div class="big">${left?"...":pct(a)+"%"}</div><p class="soft">${a.length} of ${a.length+miss.length} parts reached${el?`, ${mmss(el)} used`:""}</p></div></div></section>
@@ -536,17 +538,25 @@ const words=()=>S.log.filter(l=>l.w==="me"&&S.blk[l.b].k==="OP").concat({x:S.txt
 const check=async()=>{if(busy||S.view!=="viva"||!S.txt.trim())return;const b=S.blk[S.cur],r=run;let go;
  if(b.k==="OP"){const T=" "+norm(S.txt),hit=words()>=12?left("STOP").map(i=>[i,Math.min(...S.blk[i].kw.map(k=>{const p=T.indexOf(" "+k);return p<0?1e9:p}))]).filter(x=>x[1]<1e9).sort((a,b)=>a[1]-b[1])[0]:null;
   if(hit)go=()=>{S.resume=true;ask(hit[0])};else if(S.el>=OPEND)go=()=>advance("Let me stop you there.")}
- else if(S.bt>b.t)go=()=>advance("Thank you. Moving on.");
+ else if(S.bt>b.t)go=()=>b.k==="STOP"||b.k==="COMP"?verdict():advance("Thank you. Moving on.");
  if(!go)return;busy=true;await take();busy=false;if(r===run&&S.view==="viva")go()};
 const PRESS=["Is there anything else essential that you would do here?","You have left out something important. What is it?","Before we move on, what else must you not forget?"];
 const probe=b=>b.p.some(p=>p.c&&score(p,partText(S.cur))[0]<2)?PRESS[S.log.length%PRESS.length]:"";
 /* steps of the operation and the critical points are marked on the same words, since they overlap */
-const partText=i=>{const op=k=>k==="OP"||k==="STOP";return S.log.filter(l=>l.w==="me"&&(l.b===i||op(S.blk[i].k)&&op(S.blk[l.b].k))).map(l=>l.x).join(" ")};
+const partText=i=>{const op=k=>k==="OP"||k==="STOP";return S.log.filter(l=>l.w==="me"&&(l.b===i||S.blk[i].k==="OP"&&op(S.blk[l.b].k))).map(l=>l.x).join(" ")};
+/* after an interruption or complication question the examiner says whether it was answered, and what was expected */
+const verdict=()=>{const i=S.cur,b=S.blk[i],own=S.log.filter(l=>l.w==="me"&&l.b===i).map(l=>l.x).join(" "),m=b.p.map(p=>score(p,own)[0]),pc=pct([{p:b.p,st:m}]),
+ crit=b.p.filter((p,j)=>p.c&&m[j]<2),rest=b.p.filter((p,j)=>!p.c&&m[j]<2),good=own&&!crit.length&&pc>=50,
+ g=good?2:pc>=25?1:0,head=!own?"You did not answer my question.":["No, you have not answered my question.","You have only partly answered my question.","Yes, you have answered my question."][g],
+ tell=[...crit,...rest.slice(0,good?2:Math.max(1,4-crit.length))].map(p=>p.x),more=crit.length+rest.length>tell.length;
+ const say1=!tell.length?"That was complete.":(good?"You could also have mentioned: ":g?"I was also expecting: ":"The answer I was expecting is: ")+tell.join(". ")+"."+(more?" The rest is on your screen.":"");
+ S.ver={b:i,m,head,g};S.line=head+" "+say1;S.log.push({w:"ex",b:i,x:S.line,v:1});S.txt="";S.view="verdict";draw(true);
+ const n=++sayN;if(S.voice&&tts)tts.speak(S.line).then(()=>setTimeout(()=>{if(n===sayN&&SET.auto&&S.view==="verdict")A.cont()},1800),()=>{})};
 const answered=async()=>{if(busy||S.view!=="viva")return;busy=true;const r=run,b=S.blk[S.cur],x=await take();
  if(r!==run||S.view!=="viva"){busy=false;return}
  if((b.k==="STOP"||b.k==="COMP")&&!S.probed&&x&&S.el<LIMIT-40){const q=probe(b);
   if(q){S.probed=true;busy=false;return speakAs(q)}}
- busy=false;advance()};
+ busy=false;b.k==="STOP"||b.k==="COMP"?verdict():advance()};
 const finish=async line=>{await take();run++;awake(false);S.res=S.done.map(i=>{const b=S.blk[i];return{q:b.q,k:b.k,w:b.w,p:b.p,b:i,text:S.log.filter(l=>l.w==="me"&&l.b===i).map(l=>l.x).join(" ")}});S.errs=[];S.open=null;
  if(!S.log.some(l=>l.w==="me")){S.view="home";draw(true);return note("No answer was recorded, so nothing was marked.")}
  S.view="report";draw(true);if(line&&S.voice&&tts)tts.speak(line,{language:"en"}).catch(()=>{});mark()};
@@ -560,7 +570,7 @@ const saveTry=()=>{if(!S.res.length||S.res.some(a=>!a.st))return;const pk=p=>({x
  qs:S.res.map(a=>({q:a.q,k:a.k,w:a.w,p:a.p.map(pk),st:a.st,ev:a.ev||[],fb:a.fb||"",text:a.text})),missed:S.blk.filter((_,i)=>!S.done.includes(i)).map(b=>({q:b.q,k:b.k,w:b.w,p:b.p.map(pk)}))};
  tries=[t,...tries.filter(x=>x.id!==t.id)];unsaved=!write("attempts",t.id,t)};
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const inViva=()=>{if(S.view!=="viva")return false;note("Press End viva and mark first.");return true};
+const inViva=()=>{if(S.view!=="viva"&&S.view!=="verdict")return false;note("Press End viva and mark first.");return true};
 const A={
 home(){if(inViva())return;hush();S.open=null;S.view="home";draw(true)},progress(){if(inViva())return;hush();S.open=null;S.view="progress";draw(true)},
 pick(v){S.sid=v;draw(true)},random(){const o=stations().filter(s=>s.id!==S.sid);S.sid=o[Math.floor(Math.random()*o.length)].id;draw(true)},voice(){SET.voice=S.voice=!S.voice;keep();draw()},auto(){SET.auto=!SET.auto;keep();draw()},
@@ -569,7 +579,7 @@ begin(){const s=cur(),B=parse(s.body);if(!B.length)return note("This station has
  Object.assign(S,{blk:B,order:o,log:[],done:[],res:[],errs:[],el:0,bt:0,resume:false,open:null,at:null,aid:"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)});unsaved=false;busy=thinking=false;lastT=Date.now();ask(left("Q")[0]??left("OP")[0]??0,s.sc)},
 say(){if(listening)return note("Finish speaking first to hear the question again.");if(tts)tts.speak(S.line,{language:"en"}).catch(()=>{})},
 mic(){if(!dict||busy)return;if(listening)return answered();sayN++;startMic()},
-done:answered,
+done:answered,cont(){sayN++;hush();advance()},
 async end(){if(busy&&!thinking)return;thinking=false;busy=true;await finish();busy=false},
 flip(v){const[i,j]=v.split(",").map(Number),a=S.res[i];a.st[j]=(a.st[j]+1)%3;saveTry();draw()},
 retry(v,b){b.disabled=true;b.textContent="Marking";mark()},
@@ -579,7 +589,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&
 document.addEventListener("input",e=>{if(e.target.id==="ans"){S.txt=e.target.value;clearTimeout(deb);deb=setTimeout(check,1600)}});
 document.addEventListener("change",async e=>{if(e.target.id==="acc"){SET.acc=e.target.value;keep()}
  if(e.target.id==="file"&&e.target.files[0]){try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=="viva"||!Object.values(o.attempts).every(t=>t.id&&t.name&&Array.isArray(t.qs)&&t.qs.every(q=>Array.isArray(q.st)&&Array.isArray(q.p)))||!Object.values(o.templates||{}).every(t=>t.id&&typeof t.body==="string"))throw 0;for(const k of["attempts","templates"])LS.set(k,{...LS.get(k,{}),...o[k]});load();draw();note("Backup restored.")}catch{note("That file is not a backup from this app.")}}});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.view==="viva")awake(true)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(S.view==="viva"||S.view==="verdict"))awake(true)});
 dict=Speech;tts=Voice;load();
 if(dict){dict.onPartial(({text})=>{const p=$("#part");if(p)p.textContent=text});
  dict.onFinal(({text})=>{const p=$("#part"),t=$("#ans");if(p)p.textContent="";if(!t||S.view!=="viva")return;S.txt=t.value=(t.value.trimEnd()+" "+text).trimStart();t.scrollTop=t.scrollHeight;if(!busy)setTimeout(check,0)});
