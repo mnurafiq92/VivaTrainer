@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Operative viva trainer</title>
+<title>Viva La Boleh</title>
+<meta name="color-scheme" content="only light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VivaLaBoleh">
 <meta name="theme-color" content="#2a1a52">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="viva-icon-192.png">
 <link rel="apple-touch-icon" href="viva-icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#151026);--ink:light-dark(#1d1533,#f3effc);--soft:light-dark(#5a5270,#b7aed0);--line:light-dark(#d9d4e6,#3a3157);--field:light-dark(#fff,#1f1838);--drape:light-dark(#ffcc33,#2b2050);--on:light-dark(#1d1533,#fff6da);--onsoft:light-dark(#4a3a10,#d3c8ee);--drape2:#2a1a52;--go:light-dark(#2a1a52,#ffcc33);--ongo:light-dark(#fff,#1d1533);--hot:light-dark(#b00d3a,#ff93ab);--ok:light-dark(#1a4fa3,#a3c0ff);--mid:light-dark(#7a5200,#ffd766)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:light-dark(#fff,#151026);--ink:light-dark(#1d1533,#f3effc);--soft:light-dark(#5a5270,#b7aed0);--line:light-dark(#d9d4e6,#3a3157);--field:light-dark(#fff,#1f1838);--drape:light-dark(#ffcc33,#2b2050);--on:light-dark(#1d1533,#fff6da);--onsoft:light-dark(#4a3a10,#d3c8ee);--drape2:#2a1a52;--go:light-dark(#2a1a52,#ffcc33);--ongo:light-dark(#fff,#1d1533);--hot:light-dark(#b00d3a,#ff93ab);--ok:light-dark(#1a4fa3,#a3c0ff);--mid:light-dark(#7a5200,#ffd766)}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,46px);line-height:1.08;font-weight:800;text-wrap:balance}h2{font-size:24px;line-height:1.2}h3{font-size:17px}
@@ -22,7 +26,7 @@ textarea,input,select{width:100%;padding:10px 12px;border:1px solid var(--line);
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>header{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px max(16px,calc((100vw - 1120px)/2));background:var(--drape2);color:#fff}
-header{justify-content:flex-end}.grp h2{font-size:21px}.grp svg{transition:transform .15s;transform:rotate(90deg)}.grp[aria-expanded=true] svg{transform:rotate(-90deg)}.grp[aria-expanded=true] h2{color:var(--hot)}.grp.none{cursor:default;opacity:.7}.sub{padding-left:18px;border-left:4px solid var(--drape);margin:0 0 8px}.sub .op:last-child{border-bottom:0}.type{padding:26px 0!important}.pick.type h3{font-size:24px}.av{padding:12px 0;border-top:1px solid var(--line)}.drape button[aria-pressed=true][data-a=ptab]{background:var(--go);color:var(--ongo);border-color:var(--go)}header button{background:none;border-color:transparent;color:#fff;padding-inline:10px}header button[aria-current=page]{border-color:#ffffff80}</style>
+header{justify-content:flex-end}.grp h2{font-size:21px}.wel .hi2{margin:0 0 4px;font-weight:700}.wel h1{font-size:clamp(38px,11vw,54px)}.inst{width:100%;max-width:400px;margin:20px 0 26px}.inst .row{justify-content:center;margin-top:10px}.inst ol{text-align:left;margin:16px 0 0;padding-left:24px}.inst li{margin-top:6px}.drape .inst button[aria-expanded=true]{background:var(--go);color:var(--ongo);border-color:var(--go)}.inst .tip{text-align:left;font-size:15px;margin-top:12px}.grp svg{transition:transform .15s;transform:rotate(90deg)}.grp[aria-expanded=true] svg{transform:rotate(-90deg)}.grp[aria-expanded=true] h2{color:var(--hot)}.grp.none{cursor:default;opacity:.7}.sub{padding-left:18px;border-left:4px solid var(--drape);margin:0 0 8px}.sub .op:last-child{border-bottom:0}.type{padding:26px 0!important}.pick.type h3{font-size:24px}.av{padding:12px 0;border-top:1px solid var(--line)}.drape button[aria-pressed=true][data-a=ptab]{background:var(--go);color:var(--ongo);border-color:var(--go)}header button{background:none;border-color:transparent;color:#fff;padding-inline:10px}header button[aria-current=page]{border-color:#ffffff80}</style>
 <header><button data-a="home" id="nhome">Stations</button><button data-a="progress" id="nprog">Progress</button></header>
 <style>
 .drape{background:var(--drape);color:var(--on)}.drape .soft{color:var(--onsoft)}.drape button:not(.go,.mic){background:transparent;color:inherit;border-color:currentColor}
@@ -836,6 +840,15 @@ const score=(p,text)=>{const W=nm(text).split(" ").filter(Boolean),raw=text.trim
   if(!real)return[0,""]}
  else{const T=[...new Set(nm(p.x).split(" ").filter(w=>w.length>3&&!SKIP.has(w)))].map(w=>w.length>6?w.slice(0,-2):w);n=T.length||1;for(const t of T){const i=findTerm(W,t);if(i>=0){hit++;if(at<0)at=i}}hit=hit/n>=.6?n:hit/n>=.3?n/2:0}
  const st=hit>=n?2:hit*2>=n?1:0;return[st,st&&at>=0?raw.slice(Math.max(0,at-4),at+7).join(" "):""]};
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1,HOME=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let ask1=null,insOpen="";
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask1=e});
+const HOW={android:["Android",["Open this page in Chrome.","Tap the three dots at the top right.","Tap <b>Add to Home screen</b>, then <b>Install</b>."],"If you opened the link inside WhatsApp or another app, choose to open it in Chrome first."],
+ios:["iPhone",["Open this page in Safari.","Tap the <b>Share</b> button, a square with an arrow pointing up. If you cannot see it, tap the three dots first.","Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>."],"If the microphone does not work in the installed app, use the app in Safari instead."]};
+const INST=()=>HOME?"":`<div class="inst"><b>Install on your phone</b><div class="row">${Object.keys(HOW).map(k=>`<button data-a="ins" data-v="${k}" aria-expanded="${insOpen===k}">${HOW[k][0]}</button>`).join("")}</div>${insOpen?`<ol>${HOW[insOpen][1].map(x=>`<li>${x}</li>`).join("")}</ol><p class="tip">${HOW[insOpen][2]}</p>`:""}</div>`;
+/* Android offers a one-tap install when Chrome is ready; otherwise show the steps */
+const install=async k=>{if(k==="android"&&ask1){const e=ask1;ask1=null;e.prompt();const c=await e.userChoice.catch(()=>null);if(c?.outcome==="accepted"){insOpen="";draw();return note("Installing. Look for VivaLaBoleh on your home screen.")}}
+ insOpen=insOpen===k?"":k;draw();document.querySelector(".inst")?.scrollIntoView({block:"nearest"})};
 const TYPES=[["operative","Operative","Take the examiner through an operation"],["pathology","Pathology","Discuss diseases and specimens"],["principles","Principles of Surgery","Discuss the basis of safe surgical care"]];
 const GROUPS=[["hpb","Hepatobiliary"],["ugi","Upper GI"],["colorectal","Colorectal"],["vascular","Vascular"],["breast","Breast & Endocrine"],["trauma","Trauma"],["others","Others"]];
 const GOF={chole:"hpb",hernia:"others",hemi:"colorectal",ulcer:"ugi",thyroid:"breast",trauma:"trauma",aaa:"vascular",embolectomy:"vascular",varicose:"vascular",bka:"vascular",liver:"trauma",thoracotomy:"trauma"};
@@ -868,7 +881,7 @@ const kind=b=>({ASK:"Question",Q:"Preparation",OP:"The operation",STOP:"Critical
 const talk=(log,open)=>log.length?`<details ${open?"open":""}><summary>Transcript</summary>${log.map(l=>`<p class="say"><b>${l.w==="ex"?"Examiner":"You"}</b> ${esc(l.x)}</p>`).join("")}</details>`:"";
 
 const V={
-welcome(){return `<section class="drape wel"><div><h1>Welcome</h1><p>It is my hope that this app will help you to practise for your viva and build your confidence for the exam.</p><p>It is free to use. In return, please pray for me, my family and everyone, that we all find happiness and success.</p><button class="start" data-a="start" id="start"><svg viewBox="16 16 72 74" aria-hidden="true"><path d="M27 19h46a11 11 0 0 1 11 11v32a11 11 0 0 1-11 11H51L35 87V73h-8a11 11 0 0 1-11-11V30a11 11 0 0 1 11-11z" fill="var(--go)"/><g transform="translate(50 46) rotate(45)"><rect x="-4" y="0" width="8" height="27" rx="3" fill="var(--drape)"/><path d="M-2 5h4M-2 9h4M-2 13h4" stroke="var(--go)" stroke-width="1.5"/><rect x="-2.6" y="-4" width="5.2" height="5" fill="var(--drape)"/><path d="M-4 -4C-4.5 -14 -2 -23 4 -29V-4Z" fill="var(--ongo)"/></g></svg>Start</button></div><small>© 2026 Mohd Nur Afiq</small></section>`},
+welcome(){return `<section class="drape wel"><div><p class="hi2">Welcome to</p><h1>Viva La Boleh</h1><p>It is my hope that this app will help you to practise for your viva and build your confidence for the exam.</p><p>It is free to use (for now). In return, please pray for me, my family and everyone, that we all find happiness and success.</p><button class="start" data-a="start" id="start"><svg viewBox="16 16 72 74" aria-hidden="true"><path d="M27 19h46a11 11 0 0 1 11 11v32a11 11 0 0 1-11 11H51L35 87V73h-8a11 11 0 0 1-11-11V30a11 11 0 0 1 11-11z" fill="var(--go)"/><g transform="translate(50 46) rotate(45)"><rect x="-4" y="0" width="8" height="27" rx="3" fill="var(--drape)"/><path d="M-2 5h4M-2 9h4M-2 13h4" stroke="var(--go)" stroke-width="1.5"/><rect x="-2.6" y="-4" width="5.2" height="5" fill="var(--drape)"/><path d="M-4 -4C-4.5 -14 -2 -23 4 -29V-4Z" fill="var(--ongo)"/></g></svg>Start</button></div>${INST()}<small>© 2026 Mohd Nur Afiq</small></section>`},
 home(){return `<section class="band drape"><h1>Stations</h1></section><section class="band" style="padding-top:8px">${TYPES.map(([k,n,d])=>{const c=stations().filter(x=>x.cat===k).length;return `<button class="pick op type" data-a="cat" data-v="${k}"><span><h3>${n}</h3><span class="soft">${d}. ${c?`${c} ${c>1?"stations":"station"}`:"Coming soon"}.</span></span>${GO}</button>`}).join("")}</section>`},
 list(){const L=stations().filter(x=>x.cat===S.cat),op=S.cat==="operative",row=x=>{const l=tries.filter(t=>t.sid===x.id);return `<button class="pick op" data-a="pick" data-v="${esc(x.id)}"><span><h3>${esc(x.name)}</h3><span class="soft">${l.length?`Last score ${+l[0].pct}%, best ${Math.max(...l.map(t=>+t.pct))}%, ${l.length} ${l.length>1?"attempts":"attempt"}`:"Not attempted"}</span></span>${GO}</button>`};
 return `<section class="band drape"><h1>${op?"Choose a specialty":esc(nameOf(TYPES,S.cat))}</h1><div class="row" style="margin-top:18px"><button data-a="home">All stations</button>${L.length>1?'<button data-a="random">Surprise me</button>':""}</div></section>
@@ -909,7 +922,7 @@ const micUI=()=>{const b=$("#mic");if(!b)return;b.classList.toggle("on",listenin
 const clockUI=()=>{const c=$("#clock");if(c){c.textContent=mmss(LIMIT-S.el);c.classList.toggle("over",LIMIT-S.el<=120)}};
 let sayN=0;const say=()=>{const n=++sayN,go=()=>{if(n===sayN&&SET.auto&&dict&&S.view==="viva"&&!listening&&!busy&&document.activeElement?.id!=="ans"&&!document.hidden)startMic()};if(S.voice&&tts&&S.line)tts.speak(S.line).then(go,()=>{});else setTimeout(go,500)};
 const startMic=()=>{const p=dict.start();hush();p.catch(micFail)};
-const micFail=e=>{listening=false;micUI();const c=e?.code||e;note(c==="not-allowed"||c==="service-not-allowed"?"The microphone is blocked. Tap the icon beside the web address, allow the microphone, then press Answer.":c==="network"?"Speech recognition needs the internet. Check your connection, or type your answer.":c==="audio-capture"?"No microphone was found, or another app is using it.":"The microphone stopped. Press Answer to carry on.")};
+const micFail=e=>{listening=false;micUI();const c=e?.code||e;note(c==="not-allowed"||c==="service-not-allowed"?IOS&&HOME?"iPhone may not allow the microphone in the installed app. Open this page in Safari, or use the microphone key on your keyboard.":"The microphone is blocked. Tap the icon beside the web address, allow the microphone, then press Answer.":c==="network"?"Speech recognition needs the internet. Check your connection, or type your answer.":c==="audio-capture"?"No microphone was found, or another app is using it.":"The microphone stopped. Press Answer to carry on.")};
 const hush=()=>{try{tts?.stop()?.catch?.(()=>{})}catch{}};
 const stopMic=async()=>{if(dict&&listening){try{await dict.stop()}catch{}}listening=false};
 
@@ -962,6 +975,7 @@ const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const inViva=()=>{if(S.view!=="viva"&&S.view!=="verdict")return false;note("Press End viva and mark first.");return true};
 const A={
 cat(v){S.cat=v;S.g="";S.open=null;S.view="list";draw(true)},back(){if(inViva())return;hush();S.cat=cur().cat;S.g=cur().grp;S.open=null;S.view="list";draw(true)},ptab(v){S.pc=v;draw()},grp(v){S.g=S.g===v?"":v;draw();$(`[data-a=grp][data-v=${v}]`)?.focus({preventScroll:true});$(".sub")?.scrollIntoView({block:"nearest"})},
+ins(v){install(v)},
 start(){S.view="home";draw(true)},
 home(){if(inViva())return;hush();S.open=null;S.view="home";draw(true)},progress(){if(inViva())return;hush();if(S.view!=="report"&&S.view!=="welcome")S.pc=["list","station"].includes(S.view)?S.cat:S.pc;S.open=null;S.view="progress";draw(true)},
 pick(v){S.sid=v;S.view="station";draw(true)},random(){const o=stations().filter(s=>s.cat===S.cat&&s.id!==S.sid);if(o.length)S.sid=o[Math.floor(Math.random()*o.length)].id;S.view="station";draw(true)},voice(){SET.voice=S.voice=!S.voice;keep();draw()},auto(){SET.auto=!SET.auto;keep();draw()},
